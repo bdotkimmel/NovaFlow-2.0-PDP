@@ -35,6 +35,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-5VG234LB');</script>
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8"/>
+<!-- Growth Dept MTA (brand cleriva): landing-page script, then the helper that carries the visit into checkout. -->
+<script async src="https://mta.growthdept.ai/p.js" data-key="pk_b92fbabc24b921aa58102412"></script>
+<script>
+/* gdMtaCheckoutUrl(url): runs a store URL through gdmta.decorate (adds gd_vid and the page's ad
+   parameters), adds attributes[_gd_vid] for MTA's Shopify pixel, then adds any of this page's
+   utm_*, nbt, nb_placement, tw_* and click ids the URL still lacks. It only appends, so whatever is
+   already on the URL (discount codes, attributes[_cro], other parameters) stays as it is. Without
+   the MTA script it still carries the ad parameters. Links to other cleriva.com hosts get the ad
+   parameters on click as well. */
+(function (w, d) {
+  var CARRY = /^(utm_(source|medium|campaign|content|term|id)|nbt|nb_placement|nb_ad_id|ad_id|tw_adid|tw_source|fbclid|gclid|gbraid|wbraid|dclid|gad_source|ttclid|sccid|msclkid|li_fat_id|epik|twclid|rdt_cid)$/;
+  function append(u, parts) {
+    if (!parts.length) return u;
+    var i = u.indexOf('#'), h = i < 0 ? '' : u.slice(i);
+    if (i >= 0) u = u.slice(0, i);
+    return u + (u.indexOf('?') < 0 ? '?' : '&') + parts.join('&') + h;
+  }
+  function carry(u) {
+    try {
+      var have = {}, parts = [];
+      new URL(u, w.location.href).searchParams.forEach(function (_v, k) { have[k.toLowerCase()] = 1; });
+      new URLSearchParams(w.location.search).forEach(function (v, k) {
+        var l = k.toLowerCase();
+        if (CARRY.test(l) && v && !have[l]) { have[l] = 1; parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); }
+      });
+      return append(u, parts);
+    } catch (e) { return u; }
+  }
+  w.gdMtaCarry = carry;
+  w.gdMtaCheckoutUrl = function (u) {
+    var out = String(u);
+    try {
+      var m = w.gdmta;
+      if (m && !Array.isArray(m) && typeof m.decorate === 'function') {
+        var dec = String(m.decorate(out) || out);
+        var vid = typeof m.vid === 'function' ? m.vid() : null;
+        if (vid && !new URL(dec).searchParams.has('attributes[_gd_vid]')) dec = append(dec, ['attributes%5B_gd_vid%5D=' + encodeURIComponent(vid)]);
+        out = dec;
+      }
+    } catch (e) { out = String(u); }
+    return carry(out);
+  };
+  d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    try {
+      var t = new URL(a.href);
+      if (t.hostname !== w.location.hostname && /(^|\.)cleriva\.com$/.test(t.hostname)) a.href = carry(a.href);
+    } catch (x) { /* leave the link alone */ }
+  }, true);
+})(window, document);
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>NovaFlow 2.0 — Your Nose Knows What Your Body Has Been Missing.</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23191919'/%3E%3Ctext x='50' y='72' font-family='Arial Black,Helvetica Neue,sans-serif' font-weight='900' font-size='68' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E"/>
@@ -2809,7 +2861,9 @@ async function checkoutCart(){
       console.warn('NovaFlow checkout continued without verified test tracking.');
     }
   }
-  window.location.href=checkoutURL.toString();
+  let u=checkoutURL.toString();
+  if(typeof window.gdMtaCheckoutUrl==='function')u=window.gdMtaCheckoutUrl(u);
+  window.location.href=u;
 }
 window.addEventListener('pageshow',function(e){
   if(e.persisted){
