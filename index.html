@@ -4,7 +4,7 @@
 <script>
 // Standalone market snapshot; Shopify validates stock, discounts and final totals at checkout.
 (function(){
- const markets={"US": {"country": "US", "currency": "USD", "device": 5999, "priority": 299, "kit": {"id": 52686809956663, "handle": "sterilizing-kit", "price": 2499, "compare": 5999, "available": true}}, "CA": {"country": "CA", "currency": "CAD", "device": 7999, "priority": 399, "kit": {"id": 52686809956663, "handle": "sterilizing-kit", "price": 3499, "compare": 3999, "available": true}}, "GB": {"country": "GB", "currency": "GBP", "device": 4799, "priority": 299, "kit": {"id": 52686809956663, "handle": "sterilizing-kit", "price": 2000, "compare": 4570, "available": true}}};
+ const markets={"US":{"country":"US","currency":"USD","device":5999,"compare":7499,"priority":299,"kit":{"id":52686809956663,"handle":"sterilizing-kit","price":2499,"compare":5999,"available":true}},"CA":{"country":"CA","currency":"CAD","device":7999,"compare":9999,"priority":399,"kit":{"id":52686809956663,"handle":"sterilizing-kit","price":3499,"compare":3999,"available":true}},"GB":{"country":"GB","currency":"GBP","device":4799,"compare":5999,"priority":299,"kit":{"id":52686809956663,"handle":"sterilizing-kit","price":1999,"compare":4570,"available":true}}};
  const params=new URLSearchParams(location.search);
  const currencies={USD:'US',CAD:'CA',GBP:'GB'};
  const country=(params.get('country')||currencies[(params.get('currency')||'').toUpperCase()]||'US').toUpperCase();
@@ -225,11 +225,17 @@ button{font-family:inherit}
 .blist-note{font-size:12px;color:var(--muted);margin-bottom:26px;margin-top:10px}
 
 /* Stock bar */
-.stock-bar-wrap{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.stock-bar-track{flex:1;height:9px;background:var(--mist);border-radius:99px;overflow:hidden}
-.stock-bar-fill{height:100%;width:82%;background:linear-gradient(90deg,var(--red),#E4484F);border-radius:99px;transition:width .8s cubic-bezier(.4,0,.2,1)}
-.stock-bar-lbl{font-size:13px;font-weight:800;color:var(--red);white-space:nowrap}
-.live-feed{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);margin:-12px 0 22px;min-height:18px;opacity:0;transition:opacity .5s}
+.stock-bar-wrap{box-sizing:border-box;padding:10px 12px;margin:10px 0 6px;border-radius:12px;background:#fff7f7;color:#be1820}
+.stock-bar-heading{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;line-height:1.35}
+.stock-bar-heading svg{width:18px;height:18px;flex:none}
+.stock-bar-track{display:block;width:100%;height:7px;margin:8px 0 6px;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;overflow:hidden;background:#f1dfdf;color:#be1820}
+.stock-bar-track::-webkit-progress-bar{background:#f1dfdf;border-radius:99px}
+.stock-bar-track::-webkit-progress-value{background:#be1820;border-radius:99px}
+.stock-bar-track::-moz-progress-bar{background:#be1820;border-radius:99px}
+.stock-bar-stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;line-height:1.4}
+.stock-bar-lbl{font-weight:700}
+.stock-bar-remaining{color:#595659;margin-left:auto}
+.live-feed{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 10px;min-height:18px;opacity:0;transition:opacity .5s}
 .live-feed.show{opacity:1}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex-shrink:0}
 
@@ -286,7 +292,13 @@ button{font-family:inherit}
 /* ═══ CTA ═══ */
 .atc{width:100%;background:var(--ink);color:#fff;border:none;border-radius:100px;padding:20px 24px;font-size:17px;font-weight:800;cursor:pointer;letter-spacing:.01em;transition:transform .15s,box-shadow .2s;box-shadow:var(--sh-btn);display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Inter',sans-serif}
 .atc:hover{transform:translateY(-2px);box-shadow:0 16px 36px -6px rgba(20,20,20,.42)}
-.atc .atc-was{font-weight:600;color:rgba(255,255,255,.45);text-decoration:line-through;font-size:15px}
+.atc .atc-copy{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px .32em;min-width:0;text-align:center;line-height:1.25}
+.atc .atc-prices{white-space:nowrap}
+.atc .atc-was{font-size:.88em;font-weight:600;color:#c8c8c8;text-decoration:line-through}
+.atc .atc-icon{flex:0 0 18px}
+@media(max-width:767px){.atc .atc-copy{display:flex;flex-direction:column;align-items:center;gap:3px}.atc .atc-prices>span[aria-hidden]{display:none}.atc:has(.atc-copy){padding-inline:12px;gap:7px}.atc .atc-copy>span:first-child{font-size:clamp(13px,3.65vw,16px)}}
+.atc.kit-price-unavailable > *{display:none}
+.atc.kit-price-unavailable::after{content:"Kit price unavailable"}
 .atc-micro{display:flex;align-items:center;justify-content:center;gap:18px;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:12px;flex-wrap:wrap}
 .atc-micro span{display:flex;align-items:center;gap:5px}
 .atc-micro svg{color:var(--green);flex-shrink:0}
@@ -718,9 +730,8 @@ button{font-family:inherit}
 }
 </style>
 <!-- Preload critical assets -->
-<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&width=1200"/>
 <link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_21_7f43e004-6eda-4259-b87e-075a02be4fe1.png?v=1784418517&width=160"/>
-
+<link rel="preload" as="image" fetchpriority="high" href="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000" imagesrcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=480 480w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=768 768w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000 1000w" imagesizes="(max-width: 989px) 100vw, 600px">
 <!-- BEGIN app block: shopify://apps/lai-product-reviews/blocks/appBlockEmbed/cad3c6c6-329e-4416-ba74-b79359b5b6e1 -->
 <script>
   // #354: snippet theme cũ (v2–v12) nạp theme asset `reviews-importer.js`, có listener `message` không
@@ -1003,7 +1014,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="page-wrap">
 <!-- ANNOUNCEMENT BAR -->
 <div class="ann">
-  <b>BLACK FRIDAY SALE</b> — Order today, ships by <span id="ann-ship-date">—</span>.
+  <b>CYBER WEEK EXCLUSIVE — <span data-max-savings>UP TO 55% OFF</span></b><br>Order today · Ships by <span id="ann-ship-date">—</span>
 </div>
 
 <!-- HEADER -->
@@ -1031,8 +1042,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-carousel" id="hcarousel">
         <div class="hc-track" id="hc-track">
           
-          <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&width=1200" alt="NovaFlow 2.0" loading="eager" fetchpriority="high" decoding="async"/></div>
-          <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_394a4112-c60f-4bf2-8759-2be5ac7724c9.png?v=1784269930&width=1200" alt="NovaFlow 2.0" loading="eager"/></div>
+          <div class="hc-slide">
+
+<div class="cw-original-hero">
+  
+    <img src="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000" alt="NovaFlow 2.0 packaging and nasal care benefits" srcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=480 480w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=768 768w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000 1000w" width="1000" height="1000" loading="eager" sizes="(max-width: 989px) 100vw, 600px" fetchpriority="high">
+  
+  <span class="cw-hero-title">CYBER WEEK SALE</span>
+</div>
+<style>
+.cw-original-hero{position:relative;width:100%;height:100%;container-type:inline-size;background:#111516;overflow:hidden}
+.cw-original-hero img{display:block;width:100%;height:100%;object-fit:cover;clip-path:inset(20.5% 0 0)}
+.cw-hero-title{position:absolute;top:7.2%;left:3%;width:94%;text-align:center;color:#bf001a;font-family:Arial,sans-serif;font-size:8.4cqw;font-weight:900;font-style:italic;line-height:1.15;letter-spacing:-.3cqw;white-space:nowrap;-webkit-text-stroke:.3cqw #fff;paint-order:stroke fill;text-shadow:0 .65cqw 0 #fff;pointer-events:none}
+</style>
+</div>
+          <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_394a4112-c60f-4bf2-8759-2be5ac7724c9.png?v=1784269930&width=1200" alt="NovaFlow 2.0" loading="lazy" decoding="async"/></div>
           <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/novaflow-nasal-care-balanced-light-v4.png?v=1795518402&width=1200" alt="A New Light on Daily Nasal Care — red and blue light" loading="lazy" decoding="async"/></div>
           <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_14.png?v=1784281015&width=1200" alt="NovaFlow 2.0" loading="lazy"/></div>
           <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_30_4eb21ad4-0a22-4c6f-8770-64bf0474b49d.png?v=1784424895&width=1200" alt="NovaFlow 2.0" loading="lazy"/></div>
@@ -1071,7 +1095,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="hc-thumbs" id="hc-thumbs">
         
-        <div class="hc-thumb on" onclick="hcGo(0)"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&width=128" alt="NovaFlow 2.0" loading="lazy"/></div>
+        <div class="hc-thumb on" onclick="hcGo(0)">
+
+<div class="cw-original-hero">
+  
+    <img src="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=128" alt="" srcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=128 128w" width="128" height="128" loading="lazy">
+  
+  <span class="cw-hero-title" aria-hidden="true">CYBER WEEK SALE</span>
+</div>
+<style>
+.cw-original-hero{position:relative;width:100%;height:100%;container-type:inline-size;background:#111516;overflow:hidden}
+.cw-original-hero img{display:block;width:100%;height:100%;object-fit:cover;clip-path:inset(20.5% 0 0)}
+.cw-hero-title{position:absolute;top:7.2%;left:3%;width:94%;text-align:center;color:#bf001a;font-family:Arial,sans-serif;font-size:8.4cqw;font-weight:900;font-style:italic;line-height:1.15;letter-spacing:-.3cqw;white-space:nowrap;-webkit-text-stroke:.3cqw #fff;paint-order:stroke fill;text-shadow:0 .65cqw 0 #fff;pointer-events:none}
+</style>
+</div>
         <div class="hc-thumb" onclick="hcGo(1)"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_394a4112-c60f-4bf2-8759-2be5ac7724c9.png?v=1784269930&width=128" alt="" loading="lazy"/></div>
         <div class="hc-thumb" onclick="hcGo(2)"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/novaflow-nasal-care-balanced-light-v4.png?v=1795518402&width=128" alt="Red and blue light nasal care" loading="lazy"/></div>
         <div class="hc-thumb" onclick="hcGo(3)"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_14.png?v=1784281015&width=128" alt="" loading="lazy"/></div>
@@ -1084,6 +1121,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="hero-copy">
+      <div class="nf-review-line">
+      <style>
+
+.nf-clock [hidden],.nf-clock[hidden]{display:none!important}
+.nf-assurance{container-type:inline-size;color:#191719;margin:12px 0 20px;text-align:left}
+.nf-perks{display:grid;grid-template-columns:1.2fr .8fr 1fr;align-items:center;margin:0 0 12px}
+.nf-perks>div{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 5px;font-size:clamp(10px,2.35cqi,13px);line-height:1.22}
+.nf-perks>div+div{border-left:1px solid #d6d0d1}
+.nf-perks svg{flex:none;width:clamp(15px,4cqi,23px);height:auto}
+.nf-perks>div:nth-child(2) svg,.nf-savings-panel em{color:#c10d22}
+.nf-perks b{display:block}
+.nf-savings-panel{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);align-items:center;gap:clamp(8px,2cqi,18px);padding:clamp(9px,1.8cqi,16px);border-radius:clamp(12px,3cqi,22px);background:linear-gradient(105deg,#ffedf3,#f7eefa 52%,#e0e7ff)}
+.nf-savings-panel strong{position:relative;display:flex;align-items:center;gap:10px;font-size:clamp(14px,3.5cqi,22px);font-weight:900;font-style:italic;line-height:1.05;text-transform:uppercase;color:#bc1021}
+.nf-savings-panel strong span{display:block}.nf-savings-panel strong::before{content:"🎁";font-style:normal;font-size:clamp(28px,7cqi,44px);flex:none}
+.nf-savings-panel p{margin:0;padding-left:clamp(8px,2.4cqi,22px);border-left:1px solid #c6bfcd;font-size:clamp(12px,2.35cqi,17px);line-height:1.38;color:#25232c}
+@container (max-width:440px){.nf-savings-panel{grid-template-columns:1fr;gap:7px;padding:11px 15px 13px}.nf-savings-panel strong{width:min(100%,310px);justify-self:center}.nf-savings-panel p{border-left:0;padding:8px 0 0;border-top:1px solid #d2c7d7;text-align:center;font-size:13px}}
+
+.hero-copy,.nf-bundle{container-type:inline-size;min-width:0}
+.nf-review-line,.nf-bundle-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nf-review-line{margin-bottom:12px}.nf-review-line .tp-row{margin:0}
+.nf-tag{display:inline-flex;align-items:center;gap:5px;color:white;background:linear-gradient(110deg,#830817,#d5081d);border-radius:40px;padding:5px 10px;font-size:clamp(10px,2.4cqi,14px);font-weight:800;line-height:1.2}
+.nf-tag svg{width:1em;height:1em;flex:none}
+.nf-intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:8px}
+.nf-intro .hero-h1{font-size:clamp(26px,7.8cqi,49px);margin-bottom:10px}
+.nf-intro .hero-sub{font-size:clamp(13px,2.9cqi,17px);margin-bottom:10px}
+.nf-intro .hero-eyebrow{font-size:clamp(10px,2.4cqi,13px)}
+.nf-hero-device{width:100%;height:auto;display:block;border-radius:40%}
+.hero-copy .code-bar{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:9px;gap:8px;border:1px solid #ffc7ce;border-radius:14px;background:linear-gradient(110deg,#fffafa,#fff2f2);text-align:center}
+.hero-copy .code-bar-amt{font-size:clamp(14px,4.3cqi,26px);font-weight:850;font-style:italic;white-space:nowrap}
+.hero-copy .code-bar-l{border-right:1px solid #db4250}
+.nf-sale-button{border:1px solid #ca2134;background:#1c1114;color:white;border-radius:40px;padding:8px 4px;line-height:1.2;cursor:pointer;font-family:inherit;font-size:clamp(11px,2.9cqi,17px);font-style:italic;font-weight:800}
+.hero-copy .blist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-copy .bli{font-size:clamp(12px,2.8cqi,16px);line-height:1.3;align-items:center;min-width:0}
+.hero-copy .bli:nth-child(even){border-left:1px solid #e1dddd;padding-left:9px}
+.hero-copy .stock-bar-wrap{border:1px solid #ffbec7}
+.nf-bundle{margin:16px 0 20px;color:#181416;text-align:left}
+.nf-bundle-head{margin-bottom:14px;font-size:clamp(16px,4cqi,23px);font-weight:800}
+.nf-bundle .bc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.5cqi,10px);margin:0}
+.nf-bundle .bc{appearance:none;font-family:inherit;min-width:0;overflow:hidden;padding:32px 3px 10px;border:1px solid #d8d2d5;border-radius:13px;transform:none;line-height:1.15}
+.nf-bundle .bc.on{border-color:#c81024;box-shadow:inset 0 0 0 1px #c81024,0 4px 15px #c8102418}
+.nf-bundle .bc.on::after{width:16px;height:16px;top:25px;right:3px;font-size:10px}
+.nf-bundle .bc-pill{display:flex;align-items:center;justify-content:center;left:0;right:0;top:0;transform:none;height:23px;border-radius:0 0 8px 8px;box-shadow:none;padding:0 2px;font-size:clamp(8px,2cqi,12px);letter-spacing:0;font-style:italic}
+.nf-bundle .starter{color:#656064;background:transparent;letter-spacing:.1em;font-style:normal}
+.nf-bundle .pop{background:linear-gradient(#333,#141214);color:white}
+.nf-bundle .deal{background:linear-gradient(#ee1b25,#b00714);color:white}
+.nf-bundle .bc-img{width:clamp(48px,14cqi,74px);height:auto;aspect-ratio:1;margin:0 auto 7px;padding:2px}
+.nf-bundle .bc-name{min-height:2.6em;line-height:1.14;margin:0 0 4px;font-size:clamp(12px,3cqi,19px);white-space:normal}
+.nf-bundle .bc-name span{font-size:1.12em}
+.nf-bundle .nf-each{display:flex;align-items:baseline;gap:3px}
+.nf-bundle .bc-per{font-size:clamp(16px,4.3cqi,26px)}
+.nf-bundle .bc-per-ea{font-weight:650;color:#333;margin:0;font-size:10px}
+.nf-bundle .bc-was{font-size:clamp(11px,2.6cqi,14px);color:#797478;margin:4px 0 7px}
+.nf-bundle .bc-bottom{margin:auto 0 0;padding:3px 10px;background:#e3f4d9;color:#185a20;font-weight:800;border-radius:20px;font-size:clamp(10px,2.4cqi,14px)}
+.nf-exclusive{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;margin:12px 0;background:linear-gradient(119deg,#6b0710,#bd1424 46%,#600610);border-radius:13px;color:#fff}
+.nf-exclusive strong{display:block;font-size:clamp(12px,3.1cqi,21px);line-height:1.15;font-style:italic}
+.nf-exclusive small{display:block;font-size:clamp(10px,2.2cqi,13px)}
+.nf-clock{text-align:center;border-left:1px solid #f3a7ad;padding-left:10px;flex:none}
+.nf-clock-label{font-size:9px;letter-spacing:.06em;text-transform:uppercase;font-weight:750}
+.nf-clock-digits{display:flex;gap:3px;justify-content:center;font-size:8px}
+.nf-clock-digits b{display:block;background:#221c1e;border:1px solid #e66068;border-radius:4px;padding:1px 4px;font-size:clamp(13px,3cqi,20px);font-variant-numeric:tabular-nums}
+.nf-bundle .gift-note{color:#1b191b;font-size:clamp(10px,2.6cqi,15px);letter-spacing:.02em;margin:10px 0 16px}
+.nf-bundle .gift-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.nf-bundle .gift-card{display:flex;align-items:center;gap:5px;min-width:0;padding:13px 5px 7px;text-align:left}
+.nf-bundle .gift-card img{width:35%;height:auto;aspect-ratio:1;object-fit:contain;margin:0;border-radius:4px}
+.nf-bundle .gift-card-name{font-size:clamp(10px,2.3cqi,14px);line-height:1.15;overflow-wrap:anywhere}
+.nf-bundle .gift-desc{font-size:clamp(9px,2cqi,12px);line-height:1.2;margin-top:3px}
+.nf-bundle .gift-free-pill{font-size:9px;padding:2px 8px}
+@container(max-width:410px){.nf-bundle .gift-card{flex-direction:column;text-align:center}.nf-bundle .gift-card img{width:42px}.nf-review-line .tp-box{width:12px;height:12px}.nf-review-line .tp-text{font-size:10px}.nf-review-line .tp-row{gap:4px}.hero-copy .bli{gap:5px}.hero-copy .bli-ico{width:26px;height:26px}.nf-intro .hero-eyebrow{letter-spacing:.07em}}
+</style>
       <!-- Trustpilot -->
       <a class="tp-row" href="https://www.trustpilot.com/review/cleriva.com" target="_blank" rel="noopener" style="cursor:pointer">
         <div class="tp-boxes">
@@ -1096,28 +1202,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="tp-text">Rated <b>4.7</b> on <span class="tp-logo">★ Trustpilot</span></span>
       </a>
 
+      <span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> CYBER WEEK DEAL</span></div>
+      <div class="nf-intro"><div>
       <!-- Title -->
       <p class="hero-eyebrow">Dual-Light Sinus Therapy</p>
       <h1 class="hero-h1">NovaFlow <span style="color:var(--red)">2.0</span> by Cleriva<sup style="font-size:.4em;font-weight:400;vertical-align:super">™</sup></h1>
       <p class="hero-sub">The only at-home device that pairs <b>660nm red light</b> with <b>450nm blue light</b> — so you can address the bacteria that keeps bringing back the inflammation. Drug-free, in 10 minutes a day.</p>
 
+      </div><img class="nf-hero-device" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=480" width="480" height="480" alt="Black NovaFlow 2.0 device"></div>
       <!-- Price -->
       <div class="price-row">
         <span class="price-now" id="hero-price-now">$59.99</span>
-        <span class="price-was" id="hero-price-was">$75.00</span>
+        <span class="price-was" id="hero-price-was">$74.99</span>
         <span class="price-save" id="hero-price-save">SAVE 20%</span>
       </div>
 
       <!-- Discount bar -->
       <div class="code-bar">
         <div class="code-bar-l">
-          <span class="code-bar-amt" id="code-amt">$15 OFF</span>
+          <span class="code-bar-amt" id="code-amt" data-max-savings>UP TO 55% OFF</span>
         </div>
-        <span onclick="document.getElementById('qty-selector').scrollIntoView({behavior:'smooth',block:'center'})" style="flex-shrink:0;background:var(--ink);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:11px 16px;border-radius:100px;cursor:pointer">Black Friday Sale</span>
+        <button class="nf-sale-button" type="button" onclick="document.getElementById('qty-selector').scrollIntoView({behavior:'smooth',block:'center'})">ϟ &nbsp; CYBER WEEK SALE</button>
       </div>
 
       <!-- Benefits checklist -->
-      <div class="blist-hd">What 50,000+ NovaFlow Users Noticed:</div>
+      <div class="blist-hd">What users of the original NovaFlow reported</div>
       <div class="blist">
         <div class="bli">
           <span class="bli-ico ico-rose"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9 3 7 5.5 7 8v7c0 1.1-.4 2-1 2.5"/><path d="M12 3c3 0 5 2.5 5 5v7c0 1.1.4 2 1 2.5"/><path d="M9 17.5C9 19 10.3 20 12 20s3-1 3-2.5"/></svg></span>
@@ -1136,75 +1245,76 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span><b>Calmer,</b> less swollen nasal tissue</span>
         </div>
       </div>
-      <p class="blist-note">*Reported by users of the original NovaFlow red light device. Individual results vary.</p>
 
       <!-- Stock bar -->
       <div class="stock-bar-wrap">
-        <div class="stock-bar-track"><div class="stock-bar-fill" id="stock-bar-fill"></div></div>
-        <span class="stock-bar-lbl" id="stock-bar-lbl">82% of Batch 6 claimed</span>
+        <div class="stock-bar-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 0 1-14 0c0-2 1-4 2-5 0 3 2 4 4 4 2-4-1-6 1-12Z"/></svg>
+          Cyber Week Stock Is Running Low
+        </div>
+        <progress class="stock-bar-track" value="84" max="100" aria-label="Batch 6 claimed">84%</progress>
+        <div class="stock-bar-stats">
+          <span class="stock-bar-lbl" id="stock-bar-lbl">84% of Batch 6 claimed</span>
+          <span class="stock-bar-remaining">16% remaining</span>
+        </div>
       </div>
       <div class="live-feed" id="live-feed"><span class="live-dot"></span><span id="live-feed-txt"></span></div>
 
       <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/hf_20260801_045838_7e19e4c6-b5ab-48aa-b78f-1f5244b3ba13.png?v=1785564934&width=1200" alt="NovaFlow 2.0" loading="lazy" style="width:100%;border-radius:14px;margin-bottom:22px;display:block"/>
 
       <!-- Bundle selector -->
-      <div class="vs-label" id="qty-selector">Bundle &amp; Save</div>
-      <div class="bc-grid">
-        <div class="bc on" id="h-b1" onclick="hqty(1)">
-          <img class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="1 Device"/>
+      <div class="nf-bundle"><div class="nf-bundle-head" id="qty-selector"><span>Bundle &amp; Save</span><span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> Cyber Week Deals · <span data-max-savings>UP TO 55% OFF</span></span></div>
+<div class="bc-grid">
+        <button type="button" class="bc on" id="h-b1" aria-pressed="true" onclick="hqty(1)">
+          <span class="bc-pill starter">Starter</span><img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="1 Device"/>
           <div class="bc-name">Buy 1</div>
-          <div class="bc-per" data-usd="59.99">$59.99</div>
-          <div class="bc-per-ea">ea</div>
-          <div class="bc-was" data-usd="75.00">$75.00</div>
-          <div class="bc-bottom">Save $15!</div>
-        </div>
-        <div class="bc" id="h-b2" onclick="hqty(2)">
-          <div class="bc-pill pop">Most Popular</div>
-          <img class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="2 Devices"/>
+          <div class="nf-each"><div class="bc-per" data-usd="59.99">$59.99</div><div class="bc-per-ea">ea</div></div>
+          <div class="bc-was" data-usd="74.99">$74.99</div>
+          <div class="bc-bottom">Save 20%</div>
+        </button>
+        <button type="button" class="bc" id="h-b2" aria-pressed="false" onclick="hqty(2)">
+          <div class="bc-pill pop">🔥 Most Popular</div>
+          <img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="2 Devices"/>
           <div class="bc-name">Buy 1, Get 1<br/><span style="color:var(--red)">50% Off</span></div>
-          <div class="bc-per" data-usd="44.99">$44.99</div>
-          <div class="bc-per-ea">ea</div>
-          <div class="bc-was" data-usd="59.99">$59.99</div>
-          <div class="bc-bottom">Save $30!</div>
-        </div>
-        <div class="bc" id="h-b3" onclick="hqty(3)">
-          <div class="bc-pill deal">Best Deal</div>
-          <img class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="3 Devices"/>
+          <div class="nf-each"><div class="bc-per" data-usd="44.99">$44.99</div><div class="bc-per-ea">ea</div></div>
+          <div class="bc-was" data-usd="74.99">$74.99</div>
+          <div class="bc-bottom">Save 40%</div>
+        </button>
+        <button type="button" class="bc" id="h-b3" aria-pressed="false" onclick="hqty(3)">
+          <div class="bc-pill deal">👑 Best Deal</div>
+          <img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="3 Devices"/>
           <div class="bc-name">Buy 2,<br/><span style="color:var(--red)">Get 1 Free</span></div>
-          <div class="bc-per" data-usd="39.99">$39.99</div>
-          <div class="bc-per-ea">ea</div>
-          <div class="bc-was" data-usd="59.99">$59.99</div>
-          <div class="bc-bottom">Save $60!</div>
-        </div>
+          <div class="nf-each"><div class="bc-per" data-usd="39.99">$39.99</div><div class="bc-per-ea">ea</div></div>
+          <div class="bc-was" data-usd="74.99">$74.99</div>
+          <div class="bc-bottom">Save 55% at checkout</div>
+        </button>
       </div>
-
-      <!-- Gift unlock -->
-      <p class="gift-note">Special Black Friday Gifts with your device</p>
-      <div class="gift-cards">
+<div class="nf-exclusive"><div><strong>⚡ CYBER WEEK EXCLUSIVE</strong><small data-bundle-checkout-note>Three devices: $101.99 after the extra 15% at checkout.</small></div><div class="nf-clock"><div class="nf-clock-label">Offer ends in</div><div class="nf-clock-digits"><span><b>14</b>HRS</span><span><b>32</b>MIN</span><span><b>08</b>SEC</span></div></div></div>
+<p class="gift-note">🎁 Free Cyber Week gifts with your device</p>
+<div class="gift-cards">
         <div class="gift-card unlocked" id="h-gift-1">
           <span class="gift-free-pill">FREE</span>
-          <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_17_bfa65875-cf79-4ef1-8a7f-af4a36a0d0fa.png?v=1784281446&width=140" alt="Breathing Guide"/>
-          <div class="gift-card-name">Mucus clearing breathwork</div>
+          <img loading="lazy" fetchpriority="low" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_17_bfa65875-cf79-4ef1-8a7f-af4a36a0d0fa.png?v=1784281446&width=140" alt="Breathing Guide"/>
+          <div><div class="gift-card-name">Mucus Clearing Breathwork</div><div class="gift-desc">Digital guide</div></div>
         </div>
         <div class="gift-card locked" id="h-gift-2">
-          <span class="gift-free-pill">FREE</span>
-          <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_16_95353d2b-974d-4012-979d-b1dc30d7b834.png?v=1784281443&width=140" alt="Mystery Gift" style="display:none"/>
-          <span class="gift-lock-ico">🔒</span>
-          <div class="gift-card-name">Purchase 2+ to unlock</div>
+          <span class="gift-free-pill">WITH 2+</span>
+          <img loading="lazy" fetchpriority="low" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_16_95353d2b-974d-4012-979d-b1dc30d7b834.png?v=1784281443&width=140" alt="Mystery Gift"/>
+          <div><div class="gift-card-name">Mystery Gift</div><div class="gift-desc">Surprise gift</div></div>
         </div>
         <div class="gift-card locked" id="h-gift-3">
-          <span class="gift-free-pill">FREE</span>
-          <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_15.png?v=1784281288&width=140" alt="Portable Case" style="display:none"/>
-          <span class="gift-lock-ico">🔒</span>
-          <div class="gift-card-name">Purchase 3+ to unlock</div>
+          <span class="gift-free-pill">WITH 3+</span>
+          <img loading="lazy" fetchpriority="low" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_15.png?v=1784281288&width=140" alt="Portable Case"/>
+          <div><div class="gift-card-name">Portable Case</div><div class="gift-desc">Protect & carry</div></div>
         </div>
       </div>
+</div>
 
-      <!-- Addon -->
+<!-- Addon -->
       <div class="addon kc" id="h-uvc-addon">
         <div class="addon-ck" id="h-uvc-ck" aria-hidden="true">+</div>
         <div class="kc-in">
-          <img class="kc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_18.png?v=1784281589&width=240" alt="UV-C sterilizer with 6 silicone sleeve sets" width="240" height="240"/>
+          <img loading="lazy" fetchpriority="low" class="kc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_18.png?v=1784281589&width=240" alt="UV-C sterilizer with 6 silicone sleeve sets" width="240" height="240"/>
           <div class="kc-main">
             <h5 class="kc-title">Keep Your NovaFlow Clean</h5>
             <p class="kc-sub">UV-C kills up to 99.9% of bacteria in 3 minutes.</p>
@@ -1215,7 +1325,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </ul>
           </div>
           <div class="kc-side">
-            <div class="addon-p kc-price" id="h-uvc-p" data-cro-kit-price>Unavailable</div>
+            <div class="nf-kit-prices"><div class="addon-p kc-price" id="h-uvc-p" data-cro-kit-price>Unavailable</div><span class="nf-kit-deal" data-nf-page-kit-deal hidden><s data-nf-kit-compare></s><span class="nf-kit-off" data-nf-kit-off></span></span></div>
             <div class="addon-qty" id="h-uvc-qty">
               <button type="button" class="aq-btn" aria-label="One fewer kit" onclick="adjQty('h-uvc',-1,event)">−</button>
               <span class="aq-count" id="h-uvc-n">1</span>
@@ -1227,21 +1337,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- CTA -->
-      <button class="atc" id="hero-atc-btn" onclick="atcHero()">Add To Cart — $59.99&nbsp;<span class="atc-was">$75.00</span></button>
-      <div class="atc-micro">
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>120-Day Money-Back Guarantee</span>
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free Gifts Included</span>
-      </div>
-
-      <!-- Guarantee panel -->
-      <div class="guar-panel">
-        <p class="guar-panel-hd">Black Friday Savings Start Here</p>
-        <p class="guar-panel-tx">Been thinking about trying NovaFlow 2.0? Now’s a good time. Get <b>Black Friday pricing, special gifts with your device, and 120 days to try it at home.</b> Picking one up for someone else too? Save more when you buy together.</p>
-      </div>
-
-      <div class="trust-ship">
-        <span>🎁 Black Friday gifts included</span>
-        <div class="trust-ship-r"><span class="trust-ship-dot"></span><span id="h-ship-date">Ships by —</span></div>
+      <button class="atc" id="hero-atc-btn" onclick="atcHero()"><svg class="atc-icon atc-cart" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.1 11h11.8l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg><span class="atc-copy"><span>Claim My Cyber Week Deal</span> <span class="atc-prices"><span aria-hidden="true">— </span><span class="atc-now">$59.99</span> <s class="atc-was" aria-label="MSRP $74.99">$74.99</s></span></span><svg class="atc-icon atc-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="nf-assurance">
+        <div class="nf-perks">
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v5c0 5-4 9-8 11-4-2-8-6-8-11V6z"/><path d="m8 11 3 3 5-6"/></svg><span><b>120-Day</b>Money-Back Guarantee</span></div>
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C4 9 4 2 7 3c2 0 4 3 5 5Zm0 0c8 1 8-6 5-5-2 0-4 3-5 5Z"/></svg><span><b>Free Gifts</b>Included</span></div>
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12v12H8m6-9h4l4 5v4h-2m-6 0h1M2 9h6m-7 4h5"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg><span>Ships by<b id="h-ship-date">—</b></span></div>
+        </div>
+        <div class="nf-savings-panel">
+          <strong><span>Cyber Week Savings Start Here</span></strong>
+          <p>Get special Cyber Week pricing, free gifts with your device, and <b>120 days</b> to try it at home.</p>
+        </div>
       </div>
 
       <!-- Tell me about: tabs -->
@@ -1296,35 +1402,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ugc-grid" id="ugc-review-track">
           <div class="ugc-col">
             <div class="ugc-card"><div class="ugc-inner">
-              <video src="https://cdn.shopify.com/videos/c/o/v/9ccc9da38d244625aa7ebcf7610fe480.mp4" playsinline preload="metadata"></video>
+              <video src="https://cdn.shopify.com/videos/c/o/v/9ccc9da38d244625aa7ebcf7610fe480.mp4" playsinline preload="none" data-review-preload></video>
               <button class="ugc-play" aria-label="Play Chronic Spray User review"><span class="ugc-play-icon"></span></button>
             </div></div>
             <div class="ugc-lbl">Chronic Spray User</div>
           </div>
           <div class="ugc-col">
             <div class="ugc-card"><div class="ugc-inner">
-              <video src="https://cdn.shopify.com/videos/c/o/v/8bf1765ccad043899b2c6440b69398aa.mp4" playsinline preload="metadata"></video>
+              <video src="https://cdn.shopify.com/videos/c/o/v/8bf1765ccad043899b2c6440b69398aa.mp4" playsinline preload="none" data-review-preload></video>
               <button class="ugc-play" aria-label="Play Authentic Review review"><span class="ugc-play-icon"></span></button>
             </div></div>
             <div class="ugc-lbl">Authentic Review</div>
           </div>
           <div class="ugc-col">
             <div class="ugc-card"><div class="ugc-inner">
-              <video src="https://cdn.shopify.com/videos/c/o/v/a38475dc6e004d94875ddbf22e388b04.mp4" playsinline preload="metadata"></video>
+              <video src="https://cdn.shopify.com/videos/c/o/v/a38475dc6e004d94875ddbf22e388b04.mp4" playsinline preload="none" data-review-preload></video>
               <button class="ugc-play" aria-label="Play"><span class="ugc-play-icon"></span></button>
             </div></div>
             <div class="ugc-lbl">Cold / Sick</div>
           </div>
           <div class="ugc-col">
             <div class="ugc-card"><div class="ugc-inner">
-              <video src="https://cdn.shopify.com/videos/c/o/v/3adf639993dd4c97803a6839c8511550.mp4" playsinline preload="metadata"></video>
+              <video src="https://cdn.shopify.com/videos/c/o/v/3adf639993dd4c97803a6839c8511550.mp4" playsinline preload="none" data-review-preload></video>
               <button class="ugc-play" aria-label="Play"><span class="ugc-play-icon"></span></button>
             </div></div>
             <div class="ugc-lbl">Chronic Spray User</div>
           </div>
           <div class="ugc-col">
             <div class="ugc-card"><div class="ugc-inner">
-              <video src="https://cdn.shopify.com/videos/c/o/v/be47900628194f60a4429969003f1af4.mp4" playsinline preload="metadata"></video>
+              <video src="https://cdn.shopify.com/videos/c/o/v/be47900628194f60a4429969003f1af4.mp4" playsinline preload="none" data-review-preload></video>
               <button class="ugc-play" aria-label="Play"><span class="ugc-play-icon"></span></button>
             </div></div>
             <div class="ugc-lbl">Hormonal Rhinitis</div>
@@ -1723,43 +1829,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Promo banner -->
     <div class="promo-banner">
       <p class="promo-kicker">We've officially launched</p>
-      <h2 class="promo-hd">BLACK FRIDAY SALE<br/>SAVE UP TO <span>33%</span></h2>
+      <h2 class="promo-hd">CYBER WEEK SALE<br/>SAVE UP TO <span data-max-percent>55%</span></h2>
       <p class="promo-sub" style="max-width:520px">Every launch order helps us commit to a bigger batch, which drops our cost per unit — so we're giving that savings back to the people who order first.</p>
       <p style="font-size:13px;font-weight:800;color:var(--red);margin-top:14px;letter-spacing:.02em">Limit: 3 per customer</p>
-      <p style="display:inline-block;margin-top:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:12px 22px;border-radius:100px">82% of Batch 6 claimed — order now, ships by <span id="promo-ship-date">—</span></p>
+      <p style="display:inline-block;margin-top:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:12px 22px;border-radius:100px">84% of Batch 6 claimed — order now, ships by <span id="promo-ship-date">—</span></p>
     </div>
 
     <!-- Bundle cards -->
-    <div class="bc-grid" id="o-bc">
-      <div class="bc on" id="o-b1" onclick="obc(1)">
-        <img class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="1 Device"/>
+    <div class="nf-bundle"><div class="nf-bundle-head"><span>Bundle &amp; Save</span><span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> Cyber Week Deals · <span data-max-savings>UP TO 55% OFF</span></span></div>
+<div class="bc-grid" id="o-bc">
+      <button type="button" class="bc on" id="o-b1" aria-pressed="true" onclick="obc(1)">
+        <span class="bc-pill starter">Starter</span><img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="1 Device"/>
         <div class="bc-name">Buy 1</div>
-        <div class="bc-per" data-usd="59.99">$59.99</div>
-        <div class="bc-per-ea">ea</div>
-        <div class="bc-was" data-usd="75.00">$75.00</div>
-        <div class="bc-bottom">Save $15!</div>
-      </div>
-      <div class="bc" id="o-b2" onclick="obc(2)">
-        <div class="bc-pill pop">Most Popular</div>
-        <img class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="2 Devices"/>
+        <div class="nf-each"><div class="bc-per" data-usd="59.99">$59.99</div><div class="bc-per-ea">ea</div></div>
+        <div class="bc-was" data-usd="74.99">$74.99</div>
+        <div class="bc-bottom">Save 20%</div>
+      </button>
+      <button type="button" class="bc" id="o-b2" aria-pressed="false" onclick="obc(2)">
+        <div class="bc-pill pop">🔥 Most Popular</div>
+        <img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="2 Devices"/>
         <div class="bc-name">Buy 1, Get 1<br/><span style="color:var(--red)">50% Off</span></div>
-        <div class="bc-per" data-usd="44.99">$44.99</div>
-        <div class="bc-per-ea">ea</div>
-        <div class="bc-was" data-usd="59.99">$59.99</div>
-        <div class="bc-bottom">Save $30!</div>
-      </div>
-      <div class="bc" id="o-b3" onclick="obc(3)">
-        <div class="bc-pill deal">Best Deal</div>
-        <img class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="3 Devices"/>
+        <div class="nf-each"><div class="bc-per" data-usd="44.99">$44.99</div><div class="bc-per-ea">ea</div></div>
+        <div class="bc-was" data-usd="74.99">$74.99</div>
+        <div class="bc-bottom">Save 40%</div>
+      </button>
+      <button type="button" class="bc" id="o-b3" aria-pressed="false" onclick="obc(3)">
+        <div class="bc-pill deal">👑 Best Deal</div>
+        <img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="3 Devices"/>
         <div class="bc-name">Buy 2,<br/><span style="color:var(--red)">Get 1 Free</span></div>
-        <div class="bc-per" data-usd="39.99">$39.99</div>
-        <div class="bc-per-ea">ea</div>
-        <div class="bc-was" data-usd="59.99">$59.99</div>
-        <div class="bc-bottom">Save $60!</div>
+        <div class="nf-each"><div class="bc-per" data-usd="39.99">$39.99</div><div class="bc-per-ea">ea</div></div>
+        <div class="bc-was" data-usd="74.99">$74.99</div>
+        <div class="bc-bottom">Save 55% at checkout</div>
+      </button>
+    </div>
+<div class="nf-exclusive"><div><strong>⚡ CYBER WEEK EXCLUSIVE</strong><small data-bundle-checkout-note>Three devices: $101.99 after the extra 15% at checkout.</small></div><div class="nf-clock"><div class="nf-clock-label">Offer ends in</div><div class="nf-clock-digits"><span><b>14</b>HRS</span><span><b>32</b>MIN</span><span><b>08</b>SEC</span></div></div></div>
+<p class="gift-note">🎁 Free Cyber Week gifts with your device</p>
+<div class="gift-cards">
+      <div class="gift-card unlocked" id="o-gift-1">
+        <span class="gift-free-pill">FREE</span>
+        <img loading="lazy" fetchpriority="low" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_17_bfa65875-cf79-4ef1-8a7f-af4a36a0d0fa.png?v=1784281446&width=140" alt="Breathing Guide"/>
+        <div><div class="gift-card-name">Mucus Clearing Breathwork</div><div class="gift-desc">Digital guide</div></div>
+      </div>
+      <div class="gift-card locked" id="o-gift-2">
+        <span class="gift-free-pill">WITH 2+</span>
+        <img loading="lazy" fetchpriority="low" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_16_95353d2b-974d-4012-979d-b1dc30d7b834.png?v=1784281443&width=140" alt="Mystery Gift"/>
+        <div><div class="gift-card-name">Mystery Gift</div><div class="gift-desc">Surprise gift</div></div>
+      </div>
+      <div class="gift-card locked" id="o-gift-3">
+        <span class="gift-free-pill">WITH 3+</span>
+        <img loading="lazy" fetchpriority="low" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_15.png?v=1784281288&width=140" alt="Portable Case"/>
+        <div><div class="gift-card-name">Portable Case</div><div class="gift-desc">Protect & carry</div></div>
       </div>
     </div>
-
-    <!-- Addon -->
+</div>
+<!-- Addon -->
     <div class="addon kc" id="uvc-addon">
       <div class="addon-ck" id="uvc-ck" aria-hidden="true">+</div>
       <div class="kc-in">
@@ -1774,7 +1897,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
         </div>
         <div class="kc-side">
-          <div class="addon-p kc-price" id="uvc-p" data-cro-kit-price>Unavailable</div>
+          <div class="nf-kit-prices"><div class="addon-p kc-price" id="uvc-p" data-cro-kit-price>Unavailable</div><span class="nf-kit-deal" data-nf-page-kit-deal hidden><s data-nf-kit-compare></s><span class="nf-kit-off" data-nf-kit-off></span></span></div>
           <div class="addon-qty" id="uvc-qty">
             <button type="button" class="aq-btn" aria-label="One fewer kit" onclick="adjQty('uvc',-1,event)">−</button>
             <span class="aq-count" id="uvc-n">1</span>
@@ -1785,43 +1908,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <!-- Gift unlock -->
-    <p class="gift-note">Unlock more by selecting a higher bundle</p>
-    <div class="gift-cards">
-      <div class="gift-card unlocked" id="o-gift-1">
-        <span class="gift-free-pill">FREE</span>
-        <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_17_bfa65875-cf79-4ef1-8a7f-af4a36a0d0fa.png?v=1784281446&width=140" alt="Breathing Guide"/>
-        <div class="gift-card-name">Mucus clearing breathwork</div>
+    
+<button class="atc" id="offer-atc-btn" style="margin-top:16px" onclick="atcMain()"><svg class="atc-icon atc-cart" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.1 11h11.8l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg><span class="atc-copy"><span>Claim My Cyber Week Deal</span> <span class="atc-prices"><span aria-hidden="true">— </span><span class="atc-now">$59.99</span> <s class="atc-was" aria-label="MSRP $74.99">$74.99</s></span></span><svg class="atc-icon atc-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    <div class="nf-assurance">
+        <div class="nf-perks">
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v5c0 5-4 9-8 11-4-2-8-6-8-11V6z"/><path d="m8 11 3 3 5-6"/></svg><span><b>120-Day</b>Money-Back Guarantee</span></div>
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C4 9 4 2 7 3c2 0 4 3 5 5Zm0 0c8 1 8-6 5-5-2 0-4 3-5 5Z"/></svg><span><b>Free Gifts</b>Included</span></div>
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12v12H8m6-9h4l4 5v4h-2m-6 0h1M2 9h6m-7 4h5"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg><span>Ships by<b id="ship-date">—</b></span></div>
+        </div>
+        <div class="nf-savings-panel">
+          <strong><span>Cyber Week Savings Start Here</span></strong>
+          <p>Get special Cyber Week pricing, free gifts with your device, and <b>120 days</b> to try it at home.</p>
+        </div>
       </div>
-      <div class="gift-card locked" id="o-gift-2">
-        <span class="gift-free-pill">FREE</span>
-        <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_16_95353d2b-974d-4012-979d-b1dc30d7b834.png?v=1784281443&width=140" alt="Mystery Gift" style="display:none"/>
-        <span class="gift-lock-ico">🔒</span>
-        <div class="gift-card-name">Purchase 2+ to unlock</div>
-      </div>
-      <div class="gift-card locked" id="o-gift-3">
-        <span class="gift-free-pill">FREE</span>
-        <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_15.png?v=1784281288&width=140" alt="Portable Case" style="display:none"/>
-        <span class="gift-lock-ico">🔒</span>
-        <div class="gift-card-name">Purchase 3+ to unlock</div>
-      </div>
-    </div>
-
-    <button class="atc" id="offer-atc-btn" style="margin-top:16px" onclick="atcMain()">Add To Cart — $59.99&nbsp;<span class="atc-was">$75.00</span></button>
-    <div class="atc-micro">
-      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>120-Day Money-Back Guarantee</span>
-      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free Gifts Included</span>
-    </div>
-
-    <div class="guar-panel">
-      <p class="guar-panel-hd">Black Friday Savings Start Here</p>
-      <p class="guar-panel-tx">Been thinking about trying NovaFlow 2.0? Now’s a good time. Get <b>Black Friday pricing, special gifts with your device, and 120 days to try it at home.</b> Picking one up for someone else too? Save more when you buy together.</p>
-    </div>
-
-    <div class="trust-ship">
-      <span>🎁 Black Friday gifts included</span>
-      <div class="trust-ship-r"><span class="trust-ship-dot"></span><span id="ship-date">Ships by —</span></div>
-    </div>
     <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:12px">Individual results vary. Not a medical device.</p>
 
     <div class="warn-box">
@@ -1848,7 +1947,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- SEO sprint 2026-10-20: restore Product structured data (price, availability) that the standard product template provided -->
 <script type="application/ld+json">
-  {"@context":"http:\/\/schema.org\/","@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device#product","@type":"ProductGroup","brand":{"@type":"Brand","name":"Cleriva"},"category":"beauty product","description":"\n\n\nHow it works\nNovaFlow 2.0 harmonizes targeted red and blue light to revitalize your cells at the source. While red light stimulates mitochondria to energize and heal, blue light works to clear the bacteria that trigger inflammation. It’s a natural, dual-action approach designed to reduce inflammation and restore your breathing, leaving you with the feeling of the freshest air you've ever taken in.","hasVariant":[{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201609015#variant","@type":"Product","image":"https:\/\/cleriva.com\/cdn\/shop\/files\/ClerivaContent_21_7f43e004-6eda-4259-b87e-075a02be4fe1.png?v=1784418517\u0026width=1920","name":"NovaFlow 2.0: Dual Light Sinus Clearing Device - Black 2.0","offers":{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201609015#offer","@type":"Offer","availability":"http:\/\/schema.org\/InStock","price":"59.99","priceCurrency":"USD","url":"https:\/\/cleriva.com\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201609015"},"sku":"CJJT298739601AZ"},{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201641783#variant","@type":"Product","image":"https:\/\/cleriva.com\/cdn\/shop\/files\/ClerivaContent_22.png?v=1784418515\u0026width=1920","name":"NovaFlow 2.0: Dual Light Sinus Clearing Device - White 2.0","offers":{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201641783#offer","@type":"Offer","availability":"http:\/\/schema.org\/InStock","price":"59.99","priceCurrency":"USD","url":"https:\/\/cleriva.com\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201641783"},"sku":"CJJT298739602BY"}],"name":"NovaFlow 2.0: Dual Light Sinus Clearing Device","productGroupID":"10886709575991","url":"https:\/\/cleriva.com\/products\/novaflow-2-0-dual-light-sinus-clearing-device"}
+  {"@context":"http:\/\/schema.org\/","@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device#product","@type":"ProductGroup","brand":{"@type":"Brand","name":"Cleriva"},"category":"beauty product","description":"\n\n\nHow it works\nNovaFlow 2.0 harmonizes targeted red and blue light to revitalize your cells at the source. While red light stimulates mitochondria to energize and heal, blue light works to clear the bacteria that trigger inflammation. It’s a natural, dual-action approach designed to reduce inflammation and restore your breathing, leaving you with the feeling of the freshest air you've ever taken in.","hasVariant":[{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201609015#variant","@type":"Product","image":"https:\/\/cleriva.com\/cdn\/shop\/files\/ClerivaContent_21_7f43e004-6eda-4259-b87e-075a02be4fe1.png?v=1784418517\u0026width=1920","name":"NovaFlow 2.0: Dual Light Sinus Wellness Device - Black 2.0","offers":{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201609015#offer","@type":"Offer","availability":"http:\/\/schema.org\/InStock","price":"59.99","priceCurrency":"USD","url":"https:\/\/cleriva.com\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201609015"},"sku":"CJJT298739601AZ"},{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201641783#variant","@type":"Product","image":"https:\/\/cleriva.com\/cdn\/shop\/files\/ClerivaContent_22.png?v=1784418515\u0026width=1920","name":"NovaFlow 2.0: Dual Light Sinus Wellness Device - White 2.0","offers":{"@id":"\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201641783#offer","@type":"Offer","availability":"http:\/\/schema.org\/InStock","price":"59.99","priceCurrency":"USD","url":"https:\/\/cleriva.com\/products\/novaflow-2-0-dual-light-sinus-clearing-device?variant=52709201641783"},"sku":"CJJT298739602BY"}],"name":"NovaFlow 2.0: Dual Light Sinus Wellness Device","productGroupID":"10886709575991","url":"https:\/\/cleriva.com\/products\/novaflow-2-0-dual-light-sinus-clearing-device"}
 </script>
 
 <!-- FAQ -->
@@ -1940,7 +2039,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- STICKY ATC -->
 <div class="satc" id="satc">
-  <button class="satc-btn" onclick="document.getElementById('qty-selector').scrollIntoView({behavior:'smooth',block:'center'})">Secure the lowest price ever</button>
+  <button class="satc-btn" onclick="document.getElementById('qty-selector').scrollIntoView({behavior:'smooth',block:'center'})">Secure Your Launch Price</button>
 </div>
 <!-- ── Slide-out menu ── -->
 <div class="mnav-overlay" id="mnav-overlay" onclick="mnavClose()"></div>
@@ -1948,7 +2047,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button class="mnav-close" onclick="mnavClose()" aria-label="Close menu">✕</button>
   <p class="mnav-lbl">Shop</p>
   <a class="mnav-card" href="https://cleriva.com/collections/all">
-    <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/hf_20260801_032408_498112a9-5220-4842-a3e0-e8ecdee9a56a.png?v=1785554698&width=1200" alt="NovaFlow 2.0"/>
+    <img loading="lazy" fetchpriority="low" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/hf_20260801_032408_498112a9-5220-4842-a3e0-e8ecdee9a56a.png?v=1785554698&width=1200" alt="NovaFlow 2.0"/>
     <div class="mnav-card-cta">
       <span>Shop Now</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1989,7 +2088,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div id="cd-main">
     <div class="cd-prod">
-      <img class="cd-prod-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=160" alt="NovaFlow 2.0"/>
+      <img loading="lazy" fetchpriority="low" class="cd-prod-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=160" alt="NovaFlow 2.0"/>
       <div class="cd-prod-info">
         <div class="cd-prod-name">NovaFlow 2.0</div>
         <div class="cd-prod-sub" id="cd-prod-sub">2 devices · $44.99/ea</div>
@@ -2012,7 +2111,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="cd-colors"></div>
     <div class="cd-divider"></div>
     <div id="cd-kit-added" style="display:none;align-items:center;gap:10px;background:#fff;border:1.5px solid rgba(190,24,32,.25);border-radius:14px;padding:12px 14px;margin-bottom:2px">
-      <img class="cd-kit-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_18.png?v=1784281589&width=96" alt="UV-C Sterilizer"/>
+      <img loading="lazy" fetchpriority="low" class="cd-kit-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_18.png?v=1784281589&width=96" alt="UV-C Sterilizer"/>
       <div class="cd-kit-info" style="flex:1">
         <h5 style="font-size:14px;font-weight:800">Sterilizing Kit</h5>
         <p style="font-size:12px;color:var(--muted);margin-top:3px">UV-C sterilizer + 6 extra silicone sleeve sets</p>
@@ -2031,7 +2130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cd-upsell-lbl">Upgrade your order</div>
       <div class="cd-kit-row" id="cd-kit-row" onclick="toggleCartKit()">
         <div class="cd-kit-ck" id="cd-kit-ck">+</div>
-        <img class="cd-kit-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_18.png?v=1784281589&width=96" alt="UV-C Sterilizer"/>
+        <img loading="lazy" fetchpriority="low" class="cd-kit-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_18.png?v=1784281589&width=96" alt="UV-C Sterilizer"/>
         <div class="cd-kit-info">
           <h5>Add Sterilizing Kit</h5>
           <p>UV-C sterilizer + 6 extra silicone sleeve sets</p>
@@ -2045,7 +2144,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="cd-kit-row" id="cd-priority-row" onclick="togglePriority()" style="margin-top:8px">
         <div class="cd-kit-ck" id="cd-priority-ck">+</div>
-        <img class="cd-kit-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Say_Goodbye_to_Congestion_Permanently._-_2025-05-29T023055.001.png?v=1748511069&width=96" alt="Priority Processing"/>
+        <img loading="lazy" fetchpriority="low" class="cd-kit-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Say_Goodbye_to_Congestion_Permanently._-_2025-05-29T023055.001.png?v=1748511069&width=96" alt="Priority Processing"/>
         <div class="cd-kit-info">
           <h5>Priority Processing</h5>
           <p>Move your order to the front of the queue and protect it from any damage or loss.</p>
@@ -2110,28 +2209,54 @@ function nealScroll(dir){var c=document.getElementById('neal-videos');if(!c)retu
 (function(){
   const el=document.getElementById('hcarousel');
   if(!el)return;
-  let sx=0;
-  el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
-  el.addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].clientX-sx;
-    if(Math.abs(dx)>40)hcMove(dx<0?1:-1);
+  /* Follow horizontal touch gestures without hijacking vertical page scrolling. */
+  const track=el.querySelector('#hc-track');
+  let gesture=null, suppressClickUntil=0;
+  function settle(){
+    if(track){track.style.transition='';hcRender();}
+    gesture=null;
+  }
+  el.style.touchAction='pan-y pinch-zoom';
+  el.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1 || e.target.closest('button,video,input,a')){settle();return;}
+    gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,axis:null};
   },{passive:true});
+  el.addEventListener('touchmove',function(e){
+    if(!gesture)return;
+    if(e.touches.length!==1){settle();return;}
+    const dx=e.touches[0].clientX-gesture.x,dy=e.touches[0].clientY-gesture.y;
+    if(!gesture.axis && Math.max(Math.abs(dx),Math.abs(dy))>8)gesture.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y';
+    if(gesture.axis!=='x')return;
+    gesture.dx=dx;
+    if(e.cancelable)e.preventDefault();
+    if(track){track.style.transition='none';track.style.transform='translateX(calc(-'+(hcIdx*100)+'% + '+dx+'px))';}
+  },{passive:false});
+  el.addEventListener('touchend',function(){
+    if(!gesture)return;
+    const dx=gesture.dx, horizontal=gesture.axis==='x';
+    if(horizontal)suppressClickUntil=Date.now()+400;
+    settle();
+    if(horizontal && Math.abs(dx)>Math.min(60,el.clientWidth*.12))hcMove(dx<0?1:-1);
+  },{passive:true});
+  el.addEventListener('touchcancel',settle,{passive:true});
+  el.addEventListener('click',function(e){
+    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+
+
 })();
 
 
 /* ── Stock bar + live purchase feed (persists across refresh) ── */
 (function(){
-  var fill=document.getElementById('stock-bar-fill');
   var lbl=document.getElementById('stock-bar-lbl');
   var feed=document.getElementById('live-feed');
   var txt=document.getElementById('live-feed-txt');
-  if(!fill||!lbl||!feed||!txt)return;
+  if(!lbl||!feed||!txt)return;
   var KEY='nf2_feed_v1';
   var BASE=['Sarah M.','Jake T.','Priya K.','Daniel R.','Emily W.','Marcus J.','Hannah B.','Chris P.','Aisha L.','Tom H.','Jess F.','Ryan C.','Megan S.','Liam O.','Nina V.','Alex G.','Rachel D.','Ben K.','Sofia A.','Kyle M.','Laura N.','Derek W.','Chloe R.','Sam B.','Grace T.','Nate F.','Ivy C.','Owen S.'];
   var NAMES,i=0,nextAt=null,done=false;
 
-  function pctFor(n){return n>=24?84:n>=4?83:82;}
-  function setPct(p){fill.style.width=p+'%';lbl.textContent=p+'% of Batch 6 claimed';}
   function qty(){var r=Math.random();return r<.44?2:r<.84?3:1;}
   function delayFor(n){
     var base;
@@ -2166,7 +2291,6 @@ function nealScroll(dir){var c=document.getElementById('neal-videos');if(!c)retu
     NAMES=BASE.slice();
     for(var s=NAMES.length-1;s>0;s--){var j=Math.floor(Math.random()*(s+1));var t=NAMES[s];NAMES[s]=NAMES[j];NAMES[j]=t;}
   }
-  setPct(pctFor(i));
   window._feedI=i;
   if(done||i>=NAMES.length)return;
 
@@ -2176,7 +2300,6 @@ function nealScroll(dir){var c=document.getElementById('neal-videos');if(!c)retu
     i++;
     txt.textContent=name+' just purchased '+qty()+'\u00d7 NovaFlow 2.0';
     feed.classList.add('show');
-    setPct(pctFor(i));
     window._feedI=i;
     var d=delayFor(i);
     nextAt=Date.now()+d;
@@ -2197,26 +2320,45 @@ function nealScroll(dir){var c=document.getElementById('neal-videos');if(!c)retu
   } else {start();}
 })();
 
+(function(){
+  const clocks=Array.from(document.querySelectorAll('.nf-clock-digits'),el=>el.querySelectorAll('b'));
+  if(!clocks.length)return;
+  function tick(){
+    const now=new Date(),midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+    const left=Math.max(0,Math.ceil((midnight-now)/1000));
+    const digits=[Math.floor(left/3600),Math.floor(left/60)%60,left%60];
+    clocks.forEach(clock=>digits.forEach((n,i)=>{const value=String(n).padStart(2,'0');if(clock[i].textContent!==value)clock[i].textContent=value;}));
+  }
+  tick();setInterval(tick,1000);window.addEventListener('pageshow',tick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+})();
+
 /* ── Pricing engine ── */
 const DEVICE_PRICES={1:59.99,2:44.99,3:39.99};
-const COMPARE_EACH=59.99;
+const MSRP_USD=74.99;
 function fmtP(usd){return window.fmtPrice?window.fmtPrice(usd):'$'+usd.toFixed(2);}
 function currentQty(){
   for(let i=1;i<=3;i++){const el=document.getElementById('h-b'+i);if(el&&el.classList.contains('on'))return i;}
   return 1;
 }
-const SINGLE_COMPARE=75.00; // launch price for 1 device (USD)
+function savingsPercent(total, msrp){return Math.round((1-total/msrp)*100);}
+function bfCheckoutCents(subtotal, currency){
+  const minimum={USD:9000,CAD:13000,GBP:7000}[currency];
+  return minimum && subtotal>=minimum ? subtotal-Math.floor(subtotal*15/100) : subtotal;
+}
 function ch99(x){return Math.floor(x)+0.99;}
 function updateBuyUI(n){
   const totalUsd=n*DEVICE_PRICES[n];
-  const cmpUsd=n===1?SINGLE_COMPARE:n*COMPARE_EACH;
+  const cmpUsd=n*MSRP_USD;
   let nowL,wasL;
   if(window._DEVICE_TOTALS){
     nowL=window._DEVICE_TOTALS[n];
-    wasL=n===1?window._DEVICE_COMPARE:n*window._DEVICE_PRICES[1];
+    wasL=n*window._DEVICE_COMPARE;
   } else { nowL=totalUsd;wasL=cmpUsd; }
   const fmtL=window._DEVICE_PRICES?window.fmtLocal:function(x){return '$'+x.toFixed(2);};
-  const savePct=Math.round((1-nowL/wasL)*100);
+  const cents=Math.round(nowL*100);
+  const checkoutCents=bfCheckoutCents(cents,window._croDeviceCurrency || 'USD');
+  const savePct=savingsPercent(checkoutCents,Math.round(wasL*100));
   const now=fmtL(nowL),was=fmtL(wasL);
   // Hero price row
   const pn=document.getElementById('hero-price-now');
@@ -2224,29 +2366,31 @@ function updateBuyUI(n){
   const ps=document.getElementById('hero-price-save');
   if(pn)pn.textContent=now;
   if(pw){pw.textContent=was;pw.style.visibility='visible';}
-  if(ps){ps.textContent='SAVE '+savePct+'%';ps.style.visibility='visible';}
-  // CTAs — include sterilizing kit upsell if selected in that section
-  [['hero-atc-btn','h-uvc-addon',function(){return hUvcQty;}],['offer-atc-btn','uvc-addon',function(){return uvcQty;}]].forEach(function(a){
-    const btn=document.getElementById(a[0]);
+  if(ps){ps.textContent='SAVE '+savePct+'%'+(checkoutCents<cents?' AT CHECKOUT':'');ps.style.visibility='visible';}
+  // Both buttons open the same basket. Match the existing hero-first kit selection.
+  const heroKit=document.getElementById('h-uvc-addon')?.classList.contains('addon-on');
+  const offerKit=document.getElementById('uvc-addon')?.classList.contains('addon-on');
+  const kitQty=heroKit?hUvcQty:offerKit?uvcQty:0;
+  const kit=nfKitPricing();
+  document.querySelectorAll('[data-nf-page-kit-deal]').forEach(el=>nfRenderKitDeal(el,kit));
+  ['hero-atc-btn','offer-atc-btn'].forEach(function(id){
+    const btn=document.getElementById(id);
     if(!btn)return;
-    const addonEl=document.getElementById(a[1]);
-    const kitOn=addonEl&&addonEl.classList.contains('addon-on');
-    const kitL=kitPrice();
-    if(kitOn && (!Number.isFinite(kitL) || !kitCurrencyMatches())){
-      btn.textContent='Kit price unavailable';return;
+    if(kitQty&&!kit){
+      btn.classList.add('kit-price-unavailable');
+      btn.setAttribute('aria-label','Kit price unavailable');
+      return;
     }
-    const kitAmt=kitOn?a[2]()*kitL:0;
-    const nowT=fmtL(Math.round((nowL+kitAmt)*100)/100);
-    const wasT=fmtL(Math.round((wasL+kitAmt)*100)/100);
-    btn.innerHTML='Add To Cart — '+nowT+'&nbsp;<span class="atc-was">'+wasT+'</span>';
+    const nowT=fmtL((Math.round(nowL*100)+kitQty*(kit?.price||0))/100);
+    const wasT=fmtL((Math.round(wasL*100)+kitQty*(kit?.compare||0))/100);
+    btn.classList.remove('kit-price-unavailable');
+    btn.removeAttribute('aria-label');
+    btn.querySelector('.atc-now').textContent=nowT;
+    const msrp=btn.querySelector('.atc-was');
+    msrp.textContent=wasT;
+    msrp.setAttribute('aria-label','MSRP '+wasT);
   });
-  // Discount code bar amount
-  const ca=document.getElementById('code-amt');
-  if(ca){
-    const saved=Math.round(wasL-nowL);
-    const fmtRound=window._DEVICE_PRICES?function(x){return window.fmtLocal(x).replace(/\.00$/,'');}:function(x){return '$'+x;};
-    ca.textContent=fmtRound(saved)+' OFF';
-  }
+
 }
 window.updateBuyUI=updateBuyUI;
 
@@ -2256,24 +2400,15 @@ function setGiftCards(prefix,n){
   [1,2,3].forEach(i=>{
     const c=document.getElementById(prefix+'-'+i);
     if(!c)return;
-    const img=c.querySelector('img');
-    const lockIco=c.querySelector('.gift-lock-ico');
-    const nm=c.querySelector('.gift-card-name');
-    const req=GIFT_REQ[i];
-    const unlocked=n>=req;
+    const unlocked=n>=GIFT_REQ[i];
     c.classList.toggle('unlocked',unlocked);
     c.classList.toggle('locked',!unlocked);
-    if(img)img.style.display=unlocked?'block':'none';
-    if(lockIco)lockIco.style.display=unlocked?'none':'block';
-    if(nm){
-      if(unlocked){nm.textContent=i===1?'Mucus clearing breathwork':i===2?'Mystery Gift':'Portable Case';}
-      else{nm.textContent='Purchase '+req+'+ to unlock';}
-    }
+    c.querySelector('.gift-free-pill').textContent=unlocked?'FREE':'WITH '+GIFT_REQ[i]+'+';
   });
 }
 function hqty(n){
-  [1,2,3].forEach(i=>{const el=document.getElementById('h-b'+i);if(el)el.classList.toggle('on',i===n);});
-  [1,2,3].forEach(i=>{const el=document.getElementById('o-b'+i);if(el)el.classList.toggle('on',i===n);});
+  [1,2,3].forEach(i=>{const el=document.getElementById('h-b'+i);if(el){el.classList.toggle('on',i===n);el.setAttribute('aria-pressed',String(i===n));}});
+  [1,2,3].forEach(i=>{const el=document.getElementById('o-b'+i);if(el){el.classList.toggle('on',i===n);el.setAttribute('aria-pressed',String(i===n));}});
   setGiftCards('h-gift',n);
   setGiftCards('o-gift',n);
   updateBuyUI(n);
@@ -2338,6 +2473,28 @@ const VAR_WHITE='52709201641783';
 const VAR_BLACK='52709201609015';
 function kitSelected(){return window.ClerivaKit?.selected();}
 function kitPrice(){return kitSelected()?.price / 100;}
+function nfKitPricing(){
+  const item=kitSelected();
+  const currency=window._croDeviceCurrency||window.Shopify?.currency?.active||'USD';
+  if(!item?.available||item.currency!==currency||!Number.isSafeInteger(item.price)||item.price<=0)return null;
+  const compare=Number.isSafeInteger(item.compare)&&item.compare>item.price?item.compare:item.price;
+  return {price:item.price,compare};
+}
+function nfRenderKitDeal(el,kit,quantity=1){
+  if(!el)return;
+  const compare=el.querySelector('[data-nf-kit-compare]');
+  const off=el.querySelector('[data-nf-kit-off]');
+  const hasDeal=!!kit&&kit.compare>kit.price;
+  el.hidden=!hasDeal;
+  const was=hasDeal?window.ClerivaKit.money(kit.compare*quantity):'';
+  if(compare.textContent!==was)compare.textContent=was;
+  if(hasDeal)compare.setAttribute('aria-label','MSRP '+was);
+  else compare.removeAttribute('aria-label');
+  if(off){
+    const label=hasDeal?savingsPercent(kit.price,kit.compare)+'% OFF':'';
+    if(off.textContent!==label)off.textContent=label;
+  }
+}
 function kitCurrencyMatches(){return kitSelected()?.currency === (window._croDeviceCurrency || 'USD');}
 const VAR_PRIORITY='50661579325751';
 
@@ -2384,7 +2541,7 @@ function renderCartGifts(){
   CART_GIFTS.filter(function(g){return cdQty>=g.q;}).forEach(function(g){
     const row=document.createElement('div');
     row.className='cd-gift-row';
-    row.innerHTML='<img class="cd-gift-img" src="'+g.img+'" alt="'+g.name+'"/>'+
+    row.innerHTML='<img loading="lazy" fetchpriority="low" class="cd-gift-img" src="'+g.img+'" alt="'+g.name+'"/>'+
       '<div class="cd-gift-info"><div class="cd-gift-name">'+g.name+'</div><div class="cd-gift-sub">'+g.sub+'</div></div>'+
       '<div class="cd-gift-right"><span class="cd-gift-free">FREE</span>'+(g.val?'<span class="cd-gift-val">'+fp(g.val)+'</span>':'')+'</div>';
     wrap.appendChild(row);
@@ -2522,10 +2679,10 @@ function renderCartColors(){
       <span class="cd-device-lbl">${lbl}</span>
       <div class="cd-swatches">
         <div class="cd-swatch ${cdColors[i]==='black'?'on-black':''}" id="cd-sw-${i}-b" onclick="setColor(${i},'black')">
-          <img class="cd-swatch-dot" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_21_7f43e004-6eda-4259-b87e-075a02be4fe1.png?v=1784418517&width=56" alt="Black"/>Black
+          <img loading="lazy" fetchpriority="low" class="cd-swatch-dot" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_21_7f43e004-6eda-4259-b87e-075a02be4fe1.png?v=1784418517&width=56" alt="Black"/>Black
         </div>
         <div class="cd-swatch ${cdColors[i]==='white'?'on-white':''}" id="cd-sw-${i}-w" onclick="setColor(${i},'white')">
-          <img class="cd-swatch-dot" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_22.png?v=1784418515&width=56" alt="White"/>White
+          <img loading="lazy" fetchpriority="low" class="cd-swatch-dot" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_22.png?v=1784418515&width=56" alt="White"/>White
         </div>
       </div>`;
     wrap.appendChild(row);
@@ -2701,7 +2858,7 @@ document.querySelectorAll('.ugc-inner').forEach(function(inner){
   function seekFirst(){video.currentTime=0.1;}
   if(video.readyState>=2){seekFirst();}
   else{video.addEventListener('loadeddata',seekFirst,{once:true});}
-  if(video.readyState===0)video.load();
+  if(video.readyState===0 && 'IntersectionObserver' in window){const prepare=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){video.preload='metadata';video.load();prepare.disconnect();}},{rootMargin:'300px'});prepare.observe(video);}
   btn.addEventListener('click',function(){
     btn.classList.add('hidden');
     video.controls=true;
@@ -2823,22 +2980,21 @@ if(window.ResizeObserver){
   els.forEach(el=>io.observe(el));
 })();
 
-/* ── Sticky ATC ── */
 (function(){
-  const hero=document.getElementById('top');
-  const footer=document.querySelector('.footer');
-  const bar=document.getElementById('satc');
-  if(!bar)return;
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.target===hero){bar.classList.toggle('show',!e.isIntersecting);}
-      if(e.target===footer&&e.isIntersecting){bar.classList.remove('show');}
-    });
-  },{threshold:0.1});
-  if(hero)obs.observe(hero);
-  if(footer)obs.observe(footer);
+const bar=document.getElementById('satc'),selector=document.getElementById('qty-selector'),grid=selector?.nextElementSibling,footer=document.querySelector('.footer');
+if(!bar||!selector)return;
+const mobile=window.matchMedia('(max-width:767px)');
+const btn=bar.querySelector('button'),desktopText=btn.textContent;
+function update(){
+ if(!mobile.matches){bar.classList.remove('show');btn.textContent=desktopText;return;}
+ btn.textContent='Claim your cyber week discount';
+ const rect=grid.getBoundingClientRect(),f=footer?.getBoundingClientRect();
+ const visible=rect.bottom>80&&rect.top<window.innerHeight;
+ bar.classList.toggle('show',!visible&&!(f&&f.top<window.innerHeight));
+}
+btn.addEventListener('click',function(e){if(!mobile.matches)return;e.preventDefault();e.stopImmediatePropagation();selector.scrollIntoView({behavior:'instant',block:'start'});window.scrollBy(0,-90);update();},true);
+window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);mobile.addEventListener('change',update);update();
 })();
-
 /* ── Timeline activation ── */
 (function(){
   const items=document.querySelectorAll('[data-tl]');
@@ -2860,7 +3016,7 @@ if(window.ResizeObserver){
   const priority=window.NF_MARKET.priority;
   // Existing LAUNCHBOGO50 (one half-price device) and LAUNCHB2G1 (one free).
   const totals={1:device,2:device+Math.round(device*0.5),3:device*2};
-  const compare=Math.round(device*75/59.99);
+  const compare=window.NF_MARKET.compare;
   window._croDeviceCurrency=cur;
   window._DEVICE_TOTALS=Object.fromEntries(Object.entries(totals).map(([q,cents])=>[q,cents/100]));
   window._DEVICE_PRICES=Object.fromEntries(Object.entries(totals).map(([q,cents])=>[q,cents/100/Number(q)]));
@@ -2868,15 +3024,23 @@ if(window.ResizeObserver){
   window._PRIORITY_PRICE=priority/100;
   window.fmtLocal=function(amount){return new Intl.NumberFormat(document.documentElement.lang||'en',{style:'currency',currency:cur}).format(amount);};
   window.fmtPrice=function(usd){
-    const exact={'59.99':device,'44.99':totals[2]/2,'39.99':totals[3]/3,'75':compare,'2.99':priority};
+    const exact={'59.99':device,'44.99':totals[2]/2,'39.99':totals[3]/3,[String(MSRP_USD)]:compare,'2.99':priority};
     return window.fmtLocal((exact[String(usd)] ?? Math.round(usd*100*Number(window.Shopify?.currency?.rate||1)))/100);
   };
   document.querySelectorAll('[data-usd]').forEach(el=>{el.textContent=window.fmtPrice(Number(el.dataset.usd));});
-  // Savings match each card's displayed compare-at basis, for the whole offer.
+  const offers=[1,2,3].map(q=>savingsPercent(bfCheckoutCents(totals[q],cur),q*compare));
+  const threeDeviceCheckout=bfCheckoutCents(totals[3],cur);
+  document.querySelectorAll('[data-bundle-checkout-note]').forEach(el=>{
+    el.textContent=threeDeviceCheckout<totals[3]
+      ? 'Three devices: '+window.fmtLocal(threeDeviceCheckout/100)+' after the extra 15% at checkout.'
+      : 'Bundle & save on NovaFlow 2.0';
+  });
+  const maxPercent=Math.max(...offers)+'%';
+  document.querySelector('[data-max-percent]').textContent=maxPercent;
+  const maxLabel='UP TO '+maxPercent+' OFF';
+  document.querySelectorAll('[data-max-savings]').forEach(el=>{el.textContent=maxLabel;});
   [1,2,3].forEach(function(q){
-    const reference=q===1?compare:device*q;
-    const saving=(q===1?Math.round:Math.ceil)(Math.max(0,reference-totals[q])/100);
-    const label='Save '+new Intl.NumberFormat(document.documentElement.lang||'en',{style:'currency',currency:cur,minimumFractionDigits:0,maximumFractionDigits:0}).format(saving)+'!';
+    const label='Save '+offers[q-1]+'%'+(bfCheckoutCents(totals[q],cur)<totals[q]?' at checkout':'');
     ['h-b','o-b'].forEach(function(prefix){
       const el=document.querySelector('#'+prefix+q+' .bc-bottom');
       if(el)el.textContent=label;
@@ -2896,7 +3060,7 @@ if(window.ResizeObserver){
   var dateStr=d.toLocaleDateString('en-US',{month:'long'})+' '+day+suffix;
   ['h-ship-date','ship-date'].forEach(function(id){
     var el=document.getElementById(id);
-    if(el)el.textContent='Ships by '+dateStr;
+    if(el)el.textContent=dateStr;
   });
   ['ann-ship-date','tab-ship-date','promo-ship-date'].forEach(function(id){
     var el=document.getElementById(id);
@@ -2965,7 +3129,6 @@ if(window.ResizeObserver){
 })();
 </script>
 
-<style>  </style>
 
 
 <style>
@@ -2976,11 +3139,7 @@ if(window.ResizeObserver){
   color: #141414;
 }
 </style>
-<style>
-#shopify-section-novaflow-lander-preview #stock-bar-fill {
-  display: block;
-}
-</style>
+
 <style>
 #shopify-section-novaflow-lander-preview {
   letter-spacing: normal;
@@ -3058,6 +3217,17 @@ if(window.ClerivaKit)window.ClerivaKit.render();
 </script>
 
 <style>
+
+/* NovaFlow kit price and compare-at */
+.nf-kit-prices{display:flex;flex-direction:column;gap:2px;align-items:flex-end;line-height:1.15;white-space:nowrap}
+.nf-kit-deal{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;font-size:11px;font-weight:650}
+.nf-kit-deal[hidden]{display:none}
+.nf-kit-deal s{color:var(--muted,#57595d)}
+.nf-kit-off{font-size:10px;font-weight:800;color:#2d5a0b}
+
+.kc-side .nf-kit-prices{align-items:center}
+:is(#h-uvc-addon,#uvc-addon).addon-on .nf-kit-prices .kc-price{display:block}
+
 /* Sterilizing Kit card, compact layout (Growth Dept 2026-11-24). Container queries size it to its column. */
 :is(#h-uvc-addon,#uvc-addon).kc{display:block;container-type:inline-size;padding:0;margin-bottom:16px;cursor:default;text-align:left;border:2px solid #BACEAE;border-radius:18px;background:linear-gradient(100deg,#FCFDFB 0%,#F4F8F1 42%,#EAF1E5 100%);box-shadow:0 3px 12px rgba(62,100,34,.11);transition:border-color .2s,box-shadow .2s}
 :is(#h-uvc-addon,#uvc-addon).kc:hover{border-color:#A2BE91}
@@ -3154,6 +3324,19 @@ const p=document.querySelector('#cd-kit-row .cd-kit-info p');
 if(p)p.innerHTML='<strong class="pdp-kit-hook">Your nose is home to thousands of bacteria.</strong><strong>The UV-C sterilizer kills up to 99.9% of bacteria on your device in just 3 minutes.</strong><span class="pdp-kit-sleeves">Includes 6 extra sleeve sets</span>';
 })();
 </script>
+
+<style>@media(max-width:767px){#satc{padding:8px 16px calc(8px + env(safe-area-inset-bottom))}#satc .satc-btn{padding:12px 16px;min-height:44px;font-size:14px}}</style>
+<script>
+(function(){
+const videos=document.querySelectorAll('video[data-review-preload]');
+if(!('IntersectionObserver' in window)){videos.forEach(v=>{v.preload='metadata';});return;}
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const v=entry.target;if(v.preload==='none'){v.preload='metadata';v.load();}observer.unobserve(v);}});},{rootMargin:'300px'});
+videos.forEach(v=>observer.observe(v));
+})();
+</script>
+
+
+
 </div>
 <style>
  .nf-topic-row{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;gap:4px;align-items:center;margin-bottom:18px}
@@ -3463,6 +3646,7 @@ if(p)p.innerHTML='<strong class="pdp-kit-hook">Your nose is home to thousands of
 
 })();
 </script>
+
 
 
 </body>
