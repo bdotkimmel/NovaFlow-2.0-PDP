@@ -783,7 +783,7 @@ button{font-family:inherit}
 </style>
 <!-- Preload critical assets -->
 <link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_21_7f43e004-6eda-4259-b87e-075a02be4fe1.png?v=1784418517&width=160"/>
-<link rel="preload" as="image" fetchpriority="high" href="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000" imagesrcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=480 480w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=768 768w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000 1000w" imagesizes="(max-width: 989px) 100vw, 600px">
+<link rel="preload" as="image" fetchpriority="high" href="https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=1254" imagesrcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=480 480w, https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=768 768w, https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=1000 1000w, https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=1254 1254w" imagesizes="(max-width: 989px) 100vw, 600px">
 <!-- BEGIN app block: shopify://apps/lai-product-reviews/blocks/appBlockEmbed/cad3c6c6-329e-4416-ba74-b79359b5b6e1 -->
 <script>
   // #354: snippet theme cũ (v2–v12) nạp theme asset `reviews-importer.js`, có listener `message` không
@@ -1056,6 +1056,16 @@ button{font-family:inherit}
 <!-- END app snippet -->
 
 <!-- END app block -->
+
+<style>
+.ann{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;padding:12px 20px;font-size:20px;line-height:1.3;box-sizing:border-box}
+.ann>b{font-size:22px;line-height:1.25;letter-spacing:.025em;max-width:100%;text-wrap:balance}
+.ann #cleriva-christmas-delivery:not([hidden]){display:block;font-size:18px;font-weight:600;line-height:1.35}
+@media(max-width:749px){.ann{flex-direction:column;gap:3px;padding:10px 12px;font-size:16px}.ann>b{font-size:18px;letter-spacing:.02em}.ann #cleriva-christmas-delivery:not([hidden]){font-size:16px;max-width:100%;text-wrap:balance}}
+@media(min-width:750px){.ann{row-gap:3px}}
+@media(min-width:1100px){.ann #cleriva-christmas-delivery:not([hidden]){padding-left:16px;border-left:1px solid rgba(255,255,255,.45)}}
+@media(min-width:750px) and (max-width:1099px){.ann{flex-direction:column}}
+</style>
 </head>
 <body>
 <div id="shopify-section-novaflow-lander-preview" class="shopify-section">
@@ -1066,8 +1076,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="page-wrap">
 <!-- ANNOUNCEMENT BAR -->
 <div class="ann">
-  <b>CYBER WEEK EXCLUSIVE — <span data-max-savings>UP TO 55% OFF</span></b><br>Order today · Ships by <span id="ann-ship-date">—</span>
+  <b>CHRISTMAS EXCLUSIVE — <span data-max-savings>UP TO 55% OFF</span></b>
+  <span id="cleriva-christmas-delivery" hidden data-cutoff="2026-12-12T00:00:00-08:00">Order today to get it before Christmas.</span>
 </div>
+
+<script>
+(function(){
+  var message=document.getElementById('cleriva-christmas-delivery');
+  var cutoff=Date.parse(message.dataset.cutoff);
+  function refresh(){message.hidden=!Number.isFinite(cutoff)||Date.now()>=cutoff;}
+  refresh();
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  var remaining=cutoff-Date.now();
+  if(remaining>0&&remaining<2147483647)setTimeout(refresh,remaining+100);
+})();
+</script>
 
 <!-- HEADER -->
 <header class="hdr">
@@ -1096,17 +1120,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           
           <div class="hc-slide">
 
-<div class="cw-original-hero">
-  
-    <img src="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000" alt="NovaFlow 2.0 packaging and nasal care benefits" srcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=480 480w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=768 768w, https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=1000 1000w" width="1000" height="1000" loading="eager" sizes="(max-width: 989px) 100vw, 600px" fetchpriority="high">
-  
-  <span class="cw-hero-title">CYBER WEEK SALE</span>
-</div>
-<style>
-.cw-original-hero{position:relative;width:100%;height:100%;container-type:inline-size;background:#111516;overflow:hidden}
-.cw-original-hero img{display:block;width:100%;height:100%;object-fit:cover;clip-path:inset(20.5% 0 0)}
-.cw-hero-title{position:absolute;top:7.2%;left:3%;width:94%;text-align:center;color:#bf001a;font-family:Arial,sans-serif;font-size:8.4cqw;font-weight:900;font-style:italic;line-height:1.15;letter-spacing:-.3cqw;white-space:nowrap;-webkit-text-stroke:.3cqw #fff;paint-order:stroke fill;text-shadow:0 .65cqw 0 #fff;pointer-events:none}
-</style>
+<div class="cleriva-campaign-hero"><img src="https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=1254" alt="NovaFlow 2.0 Christmas Sale packaging and nasal care benefits" srcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=480 480w, https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=768 768w, https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=1000 1000w, https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=1254 1254w" width="1254" height="1254" loading="eager" sizes="(max-width: 989px) 100vw, 600px" fetchpriority="high"></div>
+<style>.cleriva-campaign-hero{width:100%;height:100%}.cleriva-campaign-hero img{display:block;width:100%;height:100%;object-fit:contain}</style>
 </div>
           <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_394a4112-c60f-4bf2-8759-2be5ac7724c9.png?v=1784269930&width=1200" alt="NovaFlow 2.0" loading="lazy" decoding="async"/></div>
           <div class="hc-slide"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/novaflow-nasal-care-balanced-light-v4.png?v=1795518402&width=1200" alt="A New Light on Daily Nasal Care — red and blue light" loading="lazy" decoding="async"/></div>
@@ -1149,17 +1164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
         <div class="hc-thumb on" onclick="hcGo(0)">
 
-<div class="cw-original-hero">
-  
-    <img src="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=128" alt="" srcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow-2-black-friday-hero.png?v=1793718058&amp;width=128 128w" width="128" height="128" loading="lazy">
-  
-  <span class="cw-hero-title" aria-hidden="true">CYBER WEEK SALE</span>
-</div>
-<style>
-.cw-original-hero{position:relative;width:100%;height:100%;container-type:inline-size;background:#111516;overflow:hidden}
-.cw-original-hero img{display:block;width:100%;height:100%;object-fit:cover;clip-path:inset(20.5% 0 0)}
-.cw-hero-title{position:absolute;top:7.2%;left:3%;width:94%;text-align:center;color:#bf001a;font-family:Arial,sans-serif;font-size:8.4cqw;font-weight:900;font-style:italic;line-height:1.15;letter-spacing:-.3cqw;white-space:nowrap;-webkit-text-stroke:.3cqw #fff;paint-order:stroke fill;text-shadow:0 .65cqw 0 #fff;pointer-events:none}
-</style>
+<div class="cleriva-campaign-hero"><img src="https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=128" alt="" srcset="https://cleriva.com/cdn/shop/files/cleriva-novaflow2-christmas-approved-20261202.png?v=1796244349&amp;width=128 128w" width="128" height="128" loading="lazy"></div>
 </div>
         <div class="hc-thumb" onclick="hcGo(1)"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/ClerivaContent_394a4112-c60f-4bf2-8759-2be5ac7724c9.png?v=1784269930&width=128" alt="" loading="lazy"/></div>
         <div class="hc-thumb" onclick="hcGo(2)"><img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/novaflow-nasal-care-balanced-light-v4.png?v=1795518402&width=128" alt="Red and blue light nasal care" loading="lazy"/></div>
@@ -1261,7 +1266,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="tp-text">Rated <b>4.7</b> on <span class="tp-logo">★ Trustpilot</span></span>
       </a>
 
-      <span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> CYBER WEEK DEAL</span></div>
+      <span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> CHRISTMAS DEAL</span></div>
       <div class="nf-intro"><div>
       <!-- Title -->
       <p class="hero-eyebrow">Dual-Light Sinus Therapy</p>
@@ -1281,7 +1286,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="code-bar-l">
           <span class="code-bar-amt" id="code-amt" data-max-savings>UP TO 55% OFF</span>
         </div>
-        <button class="nf-sale-button" type="button" onclick="document.getElementById('qty-selector').scrollIntoView({behavior:'smooth',block:'center'})">ϟ &nbsp; CYBER WEEK SALE</button>
+        <button class="nf-sale-button" type="button" onclick="document.getElementById('qty-selector').scrollIntoView({behavior:'smooth',block:'center'})">ϟ &nbsp; CHRISTMAS SALE</button>
       </div>
 
       <!-- Benefits checklist -->
@@ -1309,12 +1314,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="stock-bar-wrap">
         <div class="stock-bar-heading">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 5 7 7 7 13a7 7 0 0 1-14 0c0-2 1-4 2-5 0 3 2 4 4 4 2-4-1-6 1-12Z"/></svg>
-          Almost Sold Out — &lt;3% Stock Left!
+          Almost Sold Out — 3% Stock Left!
         </div>
         <progress class="stock-bar-track" value="97" max="100" aria-label="Batch 6 claimed">97%</progress>
         <div class="stock-bar-stats">
           <span class="stock-bar-lbl" id="stock-bar-lbl">97% of Batch 6 claimed</span>
-          <span class="stock-bar-remaining">&lt;3% remaining</span>
+          <span class="stock-bar-remaining">3% remaining</span>
         </div>
       </div>
       <div class="live-feed" id="live-feed"><span class="live-dot"></span><span id="live-feed-txt"></span></div>
@@ -1322,7 +1327,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/hf_20260801_045838_7e19e4c6-b5ab-48aa-b78f-1f5244b3ba13.png?v=1785564934&width=1200" alt="NovaFlow 2.0" loading="lazy" style="width:100%;border-radius:14px;margin-bottom:22px;display:block"/>
 
       <!-- Bundle selector -->
-      <div class="nf-bundle"><div class="nf-bundle-head" id="qty-selector"><span>Bundle &amp; Save</span><span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> Cyber Week Deals · <span data-max-savings>UP TO 55% OFF</span></span></div>
+      <div class="nf-bundle"><div class="nf-bundle-head" id="qty-selector"><span>Bundle &amp; Save</span><span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> Christmas Deals · <span data-max-savings>UP TO 55% OFF</span></span></div>
 <div class="bc-grid">
         <button type="button" class="bc on" id="h-b1" aria-pressed="true" onclick="hqty(1)">
           <span class="bc-pill starter">Starter</span><img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="1 Device"/>
@@ -1345,11 +1350,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="bc-name">Buy 2,<br/><span style="color:var(--red)">Get 1 Free</span></div>
           <div class="nf-each"><div class="bc-per" data-usd="39.99">$39.99</div><div class="bc-per-ea">ea</div></div>
           <div class="bc-was" data-usd="74.99">$74.99</div>
-          <div class="bc-bottom">Save 55% at checkout</div>
+          <div class="bc-bottom">Save 55%</div>
         </button>
       </div>
-<div class="nf-exclusive"><div><strong>⚡ CYBER WEEK EXCLUSIVE</strong><small>Bundle &amp; Save on Novaflow 2.0</small></div><div class="nf-clock"><div class="nf-clock-label">Offer ends in</div><div class="nf-clock-digits"><span><b>14</b>HRS</span><span><b>32</b>MIN</span><span><b>08</b>SEC</span></div></div></div>
-<p class="gift-note">🎁 Free Cyber Week gifts with your device</p>
+<div class="nf-exclusive"><div><strong>⚡ CHRISTMAS EXCLUSIVE</strong><small>Order Now to Get It Before Christmas</small></div><div class="nf-clock"><div class="nf-clock-label">Grab today’s deal</div><div class="nf-clock-digits"><span><b>14</b>HRS</span><span><b>32</b>MIN</span><span><b>08</b>SEC</span></div></div></div>
+<p class="gift-note">🎁 Free Christmas gifts with your device</p>
 <div class="gift-cards">
         <div class="gift-card unlocked" id="h-gift-1">
           <span class="gift-free-pill">FREE</span>
@@ -1396,7 +1401,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- CTA -->
-      <button class="atc" id="hero-atc-btn" onclick="atcHero()"><svg class="atc-icon atc-cart" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.1 11h11.8l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg><span class="atc-copy"><span>Claim My Cyber Week Deal</span> <span class="atc-prices"><span aria-hidden="true">— </span><span class="atc-now">$59.99</span> <s class="atc-was" aria-label="MSRP $74.99">$74.99</s></span></span><svg class="atc-icon atc-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="atc" id="hero-atc-btn" onclick="atcHero()"><svg class="atc-icon atc-cart" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.1 11h11.8l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg><span class="atc-copy"><span>Claim My Christmas Deal</span> <span class="atc-prices"><span aria-hidden="true">— </span><span class="atc-now">$59.99</span> <s class="atc-was" aria-label="MSRP $74.99">$74.99</s></span></span><svg class="atc-icon atc-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
       <div class="nf-assurance">
         <div class="nf-perks">
           <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v5c0 5-4 9-8 11-4-2-8-6-8-11V6z"/><path d="m8 11 3 3 5-6"/></svg><span><b>120-Day</b>Money-Back Guarantee</span></div>
@@ -1404,8 +1409,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12v12H8m6-9h4l4 5v4h-2m-6 0h1M2 9h6m-7 4h5"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg><span>Ships by<b id="h-ship-date">—</b></span></div>
         </div>
         <div class="nf-savings-panel">
-          <strong><span>Cyber Week <em>Savings Start Here</em></span></strong>
-          <p>Get special Cyber Week pricing, free gifts with your device, and <b>120 days</b> to try it at home.</p>
+          <strong><span>Christmas <em>Savings Start Here</em></span></strong>
+          <p>Get special Christmas pricing, free gifts with your device, and <b>120 days</b> to try it at home.</p>
         </div>
       </div>
 
@@ -1888,14 +1893,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Promo banner -->
     <div class="promo-banner">
       <p class="promo-kicker">We've officially launched</p>
-      <h2 class="promo-hd">CYBER WEEK SALE<br/>SAVE UP TO <span data-max-percent>55%</span></h2>
+      <h2 class="promo-hd">CHRISTMAS SALE<br/>SAVE UP TO <span data-max-percent>55%</span></h2>
       <p class="promo-sub" style="max-width:520px">Every launch order helps us commit to a bigger batch, which drops our cost per unit — so we're giving that savings back to the people who order first.</p>
       <p style="font-size:13px;font-weight:800;color:var(--red);margin-top:14px;letter-spacing:.02em">Limit: 3 per customer</p>
       <p style="display:inline-block;margin-top:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:12px 22px;border-radius:100px">97% of Batch 6 claimed — order now, ships by <span id="promo-ship-date">—</span></p>
     </div>
 
     <!-- Bundle cards -->
-    <div class="nf-bundle"><div class="nf-bundle-head"><span>Bundle &amp; Save</span><span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> Cyber Week Deals · <span data-max-savings>UP TO 55% OFF</span></span></div>
+    <div class="nf-bundle"><div class="nf-bundle-head"><span>Bundle &amp; Save</span><span class="nf-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9h9v9l-9 9z"/><circle cx="17" cy="7" r="1"/></svg> Christmas Deals · <span data-max-savings>UP TO 55% OFF</span></span></div>
 <div class="bc-grid" id="o-bc">
       <button type="button" class="bc on" id="o-b1" aria-pressed="true" onclick="obc(1)">
         <span class="bc-pill starter">Starter</span><img loading="lazy" fetchpriority="low" class="bc-img" src="https://cdn.shopify.com/s/files/1/0912/3738/4503/files/Cleriva_Content_58.png?v=1786326765&width=200" alt="1 Device"/>
@@ -1918,11 +1923,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="bc-name">Buy 2,<br/><span style="color:var(--red)">Get 1 Free</span></div>
         <div class="nf-each"><div class="bc-per" data-usd="39.99">$39.99</div><div class="bc-per-ea">ea</div></div>
         <div class="bc-was" data-usd="74.99">$74.99</div>
-        <div class="bc-bottom">Save 55% at checkout</div>
+        <div class="bc-bottom">Save 55%</div>
       </button>
     </div>
-<div class="nf-exclusive"><div><strong>⚡ CYBER WEEK EXCLUSIVE</strong><small>Bundle &amp; Save on Novaflow 2.0</small></div><div class="nf-clock"><div class="nf-clock-label">Offer ends in</div><div class="nf-clock-digits"><span><b>14</b>HRS</span><span><b>32</b>MIN</span><span><b>08</b>SEC</span></div></div></div>
-<p class="gift-note">🎁 Free Cyber Week gifts with your device</p>
+<div class="nf-exclusive"><div><strong>⚡ CHRISTMAS EXCLUSIVE</strong><small>Order Now to Get It Before Christmas</small></div><div class="nf-clock"><div class="nf-clock-label">Grab today’s deal</div><div class="nf-clock-digits"><span><b>14</b>HRS</span><span><b>32</b>MIN</span><span><b>08</b>SEC</span></div></div></div>
+<p class="gift-note">🎁 Free Christmas gifts with your device</p>
 <div class="gift-cards">
       <div class="gift-card unlocked" id="o-gift-1">
         <span class="gift-free-pill">FREE</span>
@@ -1968,7 +1973,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     
-<button class="atc" id="offer-atc-btn" style="margin-top:16px" onclick="atcMain()"><svg class="atc-icon atc-cart" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.1 11h11.8l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg><span class="atc-copy"><span>Claim My Cyber Week Deal</span> <span class="atc-prices"><span aria-hidden="true">— </span><span class="atc-now">$59.99</span> <s class="atc-was" aria-label="MSRP $74.99">$74.99</s></span></span><svg class="atc-icon atc-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+<button class="atc" id="offer-atc-btn" style="margin-top:16px" onclick="atcMain()"><svg class="atc-icon atc-cart" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.1 11h11.8l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg><span class="atc-copy"><span>Claim My Christmas Deal</span> <span class="atc-prices"><span aria-hidden="true">— </span><span class="atc-now">$59.99</span> <s class="atc-was" aria-label="MSRP $74.99">$74.99</s></span></span><svg class="atc-icon atc-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
     <div class="nf-assurance">
         <div class="nf-perks">
           <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v5c0 5-4 9-8 11-4-2-8-6-8-11V6z"/><path d="m8 11 3 3 5-6"/></svg><span><b>120-Day</b>Money-Back Guarantee</span></div>
@@ -1976,8 +1981,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12v12H8m6-9h4l4 5v4h-2m-6 0h1M2 9h6m-7 4h5"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg><span>Ships by<b id="ship-date">—</b></span></div>
         </div>
         <div class="nf-savings-panel">
-          <strong><span>Cyber Week <em>Savings Start Here</em></span></strong>
-          <p>Get special Cyber Week pricing, free gifts with your device, and <b>120 days</b> to try it at home.</p>
+          <strong><span>Christmas <em>Savings Start Here</em></span></strong>
+          <p>Get special Christmas pricing, free gifts with your device, and <b>120 days</b> to try it at home.</p>
         </div>
       </div>
     <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:12px">Individual results vary. Not a medical device.</p>
@@ -2667,7 +2672,11 @@ function openCart(qty){
   cartHas=true;
   setDrawerEmpty(false);
   cdQty=qty;
-  cdColors=['black','black','black'];
+  const params=new URLSearchParams(location.search);
+  const whiteUSOffer=params.get('variant')===VAR_WHITE &&
+    params.get('country')==='US' && params.get('currency')==='USD' &&
+    window.Shopify?.country==='US' && window.Shopify?.currency?.active==='USD';
+  cdColors=Array(3).fill(whiteUSOffer?'white':'black');
   cdPriorityOn=false;
   const prow=document.getElementById('cd-priority-row');
   const pck=document.getElementById('cd-priority-ck');
@@ -3048,7 +3057,7 @@ const mobile=window.matchMedia('(max-width:767px)');
 const btn=bar.querySelector('button'),desktopText=btn.textContent;
 function update(){
  if(!mobile.matches){bar.classList.remove('show');btn.textContent=desktopText;return;}
- btn.textContent='Claim your cyber week discount';
+ btn.textContent='Claim your Christmas discount';
  const rect=grid.getBoundingClientRect(),f=footer?.getBoundingClientRect();
  const visible=rect.bottom>80&&rect.top<window.innerHeight;
  bar.classList.toggle('show',!visible&&!(f&&f.top<window.innerHeight));
@@ -3095,7 +3104,7 @@ window.addEventListener('scroll',update,{passive:true});window.addEventListener(
   const maxLabel='UP TO '+maxPercent+' OFF';
   document.querySelectorAll('[data-max-savings]').forEach(el=>{el.textContent=maxLabel;});
   [1,2,3].forEach(function(q){
-    const label='Save '+offers[q-1]+'%'+(bfCheckoutCents(totals[q],cur)<totals[q]?' at checkout':'');
+    const label='Save '+offers[q-1]+'%'+(q!==3&&bfCheckoutCents(totals[q],cur)<totals[q]?' at checkout':'');
     ['h-b','o-b'].forEach(function(prefix){
       const el=document.querySelector('#'+prefix+q+' .bc-bottom');
       if(el)el.textContent=label;
